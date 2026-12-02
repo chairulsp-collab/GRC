@@ -1,0 +1,2979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access User</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #eef2ff, #f8fafc);
+      --kartu: #ffffff;
+      --teks: #1e293b;
+      --sub: #64748b;
+      --garis: #cbd5e1;
+      --input: #ffffff;
+      --badge-bg: #e0e7ff;
+      --badge-teks: #4338ca;
+      --hapus-bg: #fee2e2;
+      --hapus-teks: #b91c1c;
+      --batal-bg: #e2e8f0;
+      --batal-teks: #334155;
+      --bayangan: rgba(0,0,0,0.07);
+      --sidebar: #ffffff;
+      --lebar-sidebar: 240px;
+      --peringatan-bg: #fef3c7;
+      --peringatan-teks: #92400e;
+    }
+    body.gelap {
+      --bg: #000000;
+      --kartu: #161616;
+      --teks: #f1f5f9;
+      --sub: #94a3b8;
+      --garis: #2e2e2e;
+      --input: #161616;
+      --badge-bg: #2b2d6e;
+      --badge-teks: #c7d2fe;
+      --hapus-bg: #3b1212;
+      --hapus-teks: #fca5a5;
+      --batal-bg: #2a2a2a;
+      --batal-teks: #e2e8f0;
+      --bayangan: rgba(255,255,255,0.05);
+      --sidebar: #0d0d0d;
+      --peringatan-bg: #3a2c0a;
+      --peringatan-teks: #fcd34d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--teks);
+      transition: background 0.3s, color 0.3s;
+    }
+    button { font-family: inherit; cursor: pointer; border: none; }
+
+    /* ===== Layar Login ===== */
+    .login-layar {
+      position: fixed; inset: 0; z-index: 100;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .login-layar.sembunyi { display: none; }
+    .login-kartu {
+      background: var(--kartu);
+      border: 1px solid var(--garis);
+      border-radius: 16px;
+      padding: 28px 24px;
+      width: 100%; max-width: 380px;
+      box-shadow: 0 12px 32px var(--bayangan);
+    }
+    .login-logo {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: #6366f1; color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin: 0 auto 12px;
+    }
+    .login-kartu h1 { text-align: center; font-size: 1.25rem; margin-bottom: 4px; }
+    .login-kartu .login-sub { text-align: center; font-size: 0.84rem; color: var(--sub); margin-bottom: 20px; }
+    .login-kartu label { display: block; font-size: 0.8rem; color: var(--sub); margin-bottom: 5px; font-weight: 600; }
+    .login-kartu input {
+      width: 100%; padding: 10px 12px; margin-bottom: 14px;
+      background: var(--input); color: var(--teks);
+      border: 2px solid var(--garis); border-radius: 10px;
+      font-size: 0.92rem; outline: none;
+    }
+    .login-kartu input:focus { border-color: #6366f1; }
+    .login-error {
+      display: none; background: var(--hapus-bg); color: var(--hapus-teks);
+      padding: 9px 12px; border-radius: 8px; font-size: 0.82rem;
+      margin-bottom: 14px; font-weight: 600;
+    }
+    .login-error.tampil { display: block; }
+    .btn-login {
+      width: 100%; background: #6366f1; color: white;
+      padding: 11px; border-radius: 10px; font-size: 0.95rem; font-weight: 700;
+    }
+    .btn-login:hover { background: #4f46e5; }
+    .login-info {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--garis);
+      font-size: 0.76rem; color: var(--sub); line-height: 1.5; text-align: center;
+    }
+
+    /* ===== Mode View-Only (User) ===== */
+    body.view-only .hanya-admin,
+    body.view-only .btn-tambah,
+    body.view-only #btnImport,
+    body.view-only #btnTemplate,
+    body.view-only .btn-edit,
+    body.view-only .btn-hapus,
+    body.view-only .btn-add-user,
+    body.view-only .btn-upload,
+    body.view-only .file-item button,
+    body.view-only .tabel th.kol-aksi,
+    body.view-only .tabel td.sel-aksi {
+      display: none !important;
+    }
+    body.view-only .org-node { cursor: default; }
+    body.view-only .soa-sel:disabled,
+    body.view-only .soa-just:disabled {
+      opacity: 0.85;
+      cursor: not-allowed;
+    }
+
+    .role-badge {
+      padding: 5px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+      background: var(--badge-bg); color: var(--badge-teks);
+    }
+    .role-badge.view {
+      background: var(--batal-bg); color: var(--batal-teks);
+    }
+    .btn-keluar {
+      background: var(--hapus-bg); color: var(--hapus-teks);
+      padding: 8px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn-keluar:hover { opacity: 0.85; }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: var(--lebar-sidebar);
+      background: var(--sidebar);
+      border-right: 1px solid var(--garis);
+      padding: 20px 14px;
+      z-index: 30;
+      transition: transform 0.25s ease;
+      display: flex; flex-direction: column;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 20px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px; background: #6366f1; color: white;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .brand-teks { font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
+    .brand-teks small { display: block; font-weight: 400; color: var(--sub); font-size: 0.72rem; }
+    .nav { display: flex; flex-direction: column; gap: 4px; }
+    .nav button {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      background: transparent; color: var(--teks);
+      padding: 11px 12px; border-radius: 10px; font-size: 0.92rem; font-weight: 600;
+      text-align: left;
+    }
+    .nav button:hover { background: var(--batal-bg); }
+    .nav button.aktif { background: #6366f1; color: white; }
+    .nav .ikon { width: 22px; text-align: center; }
+    .sidebar-bawah { margin-top: auto; font-size: 0.74rem; color: var(--sub); padding: 8px; line-height: 1.4; }
+    .titik { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #94a3b8; }
+    .titik.hijau { background: #16a34a; }
+    .titik.kuning { background: #f59e0b; }
+
+    .backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 20;
+    }
+
+    body.tutup .sidebar { transform: translateX(-100%); }
+    body.tutup .utama { margin-left: 0; }
+
+    /* ===== Area utama ===== */
+    .utama { margin-left: var(--lebar-sidebar); transition: margin-left 0.25s ease; min-height: 100vh; }
+    .topbar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 24px; border-bottom: 1px solid var(--garis);
+      background: var(--sidebar); position: sticky; top: 0; z-index: 10;
+    }
+    .btn-menu {
+      background: var(--kartu); color: var(--teks); border: 2px solid var(--garis);
+      width: 40px; height: 40px; border-radius: 10px; font-size: 1.15rem; flex-shrink: 0;
+    }
+    .btn-menu:hover { border-color: #6366f1; }
+    .judul-halaman { font-size: 1.15rem; font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btn-tema {
+      background: var(--kartu); color: var(--teks);
+      border: 2px solid var(--garis);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; white-space: nowrap;
+    }
+    .banner {
+      display: none; align-items: center; gap: 12px; flex-wrap: wrap;
+      background: var(--peringatan-bg); color: var(--peringatan-teks);
+      padding: 10px 24px; font-size: 0.85rem;
+    }
+    .banner.tampil { display: flex; }
+    .banner button {
+      background: #f59e0b; color: #1c1917; font-weight: 600;
+      padding: 6px 14px; border-radius: 8px; font-size: 0.82rem;
+    }
+    .isi { padding: 24px; max-width: 1150px; margin: 0 auto; }
+
+    .halaman { display: none; }
+    .halaman.tampil { display: block; }
+
+    /* ===== Dashboard ===== */
+    .stat-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 18px; }
+    .stat {
+      background: var(--kartu); border-radius: 12px; padding: 16px;
+      box-shadow: 0 2px 8px var(--bayangan); border: 1px solid transparent;
+    }
+    body.gelap .stat { border-color: var(--garis); }
+    .stat .ikon-stat { font-size: 1.3rem; margin-bottom: 6px; }
+    .stat .angka { font-size: 1.8rem; font-weight: 700; }
+    .stat .label { font-size: 0.8rem; color: var(--sub); }
+    .dua-kolom { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.85rem; }
+    .bar-row.bisa-klik {
+      cursor: pointer;
+      padding: 5px 8px;
+      margin: 0 -8px 6px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .bar-row.bisa-klik:hover {
+      background: var(--batal-bg);
+    }
+    .bar-label { width: 110px; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-track { flex: 1; height: 10px; background: var(--batal-bg); border-radius: 999px; overflow: hidden; }
+    .bar-isi { height: 100%; background: #6366f1; border-radius: 999px; }
+    .bar-angka { width: 28px; text-align: right; color: var(--sub); }
+
+    /* ===== Toolbar ===== */
+    .toolbar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .btn-excel {
+      background: var(--kartu); color: var(--teks);
+      border: 2px solid var(--garis);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+    }
+    .btn-excel:hover { border-color: #16a34a; }
+    .btn-tambah {
+      background: #6366f1; color: white; padding: 8px 16px;
+      border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+    }
+    .btn-tambah:hover { background: #4f46e5; }
+
+    .cari-baris { display: flex; gap: 10px; margin-bottom: 18px; align-items: stretch; }
+    #cari, .input-cari-std {
+      flex: 1; min-width: 0; padding: 10px 14px; font-size: 0.95rem;
+      background: var(--input); color: var(--teks);
+      border: 2px solid var(--garis); border-radius: 10px; outline: none;
+    }
+    #cari:focus, .input-cari-std:focus { border-color: #6366f1; }
+    #filterCari, .select-std {
+      padding: 10px 12px; font-size: 0.9rem; font-weight: 600;
+      background: var(--input); color: var(--teks);
+      border: 2px solid var(--garis); border-radius: 10px;
+      outline: none; font-family: inherit; flex-shrink: 0;
+    }
+    #filterCari:focus, .select-std:focus { border-color: #6366f1; }
+    .view-toggle {
+      display: flex; border: 2px solid var(--garis); border-radius: 10px;
+      overflow: hidden; background: var(--kartu); flex-shrink: 0;
+    }
+    .view-toggle button {
+      background: transparent; color: var(--teks);
+      padding: 0 14px; font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+    }
+    .view-toggle button:hover { background: var(--batal-bg); }
+    .view-toggle button.aktif { background: #6366f1; color: white; }
+
+    .panel {
+      background: var(--kartu); padding: 18px;
+      border-radius: 12px; margin-bottom: 18px;
+      box-shadow: 0 3px 10px var(--bayangan);
+      border: 1px solid transparent;
+    }
+    body.gelap .panel { border-color: var(--garis); }
+    .panel h2 { font-size: 1.05rem; margin-bottom: 14px; }
+    .panel p { font-size: 0.85rem; color: var(--sub); line-height: 1.5; margin-bottom: 12px; }
+    .form-grid { display: grid; gap: 0 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .panel label { display: block; font-size: 0.8rem; color: var(--sub); margin-bottom: 4px; }
+    .panel input, .panel select {
+      width: 100%; padding: 9px 12px; margin-bottom: 12px;
+      background: var(--input); color: var(--teks);
+      border: 2px solid var(--garis); border-radius: 8px; font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .panel input:focus, .panel select:focus { border-color: #6366f1; outline: none; }
+    .form-aksi { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .btn-simpan { background: #16a34a; color: white; padding: 9px 18px; border-radius: 8px; font-weight: 600; }
+    .btn-simpan:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-batal { background: var(--batal-bg); color: var(--batal-teks); padding: 9px 18px; border-radius: 8px; }
+    .btn-utama { background: #6366f1; color: white; padding: 9px 18px; border-radius: 8px; font-weight: 600; }
+    .btn-bahaya { background: var(--hapus-bg); color: var(--hapus-teks); padding: 9px 18px; border-radius: 8px; font-weight: 600; }
+
+    .status-box {
+      display: flex; align-items: flex-start; gap: 8px;
+      background: var(--batal-bg); border-radius: 10px; padding: 12px 14px;
+      font-size: 0.88rem; margin-bottom: 14px; line-height: 1.5;
+    }
+    .status-box small { display: block; color: var(--sub); font-size: 0.78rem; }
+
+    .baris-app { display: flex; gap: 8px; }
+    .baris-app select { flex: 1; }
+    .btn-pilih {
+      background: #6366f1; color: white; padding: 0 16px;
+      border-radius: 8px; margin-bottom: 12px; font-size: 0.85rem; font-weight: 600;
+    }
+    .terpilih { margin-bottom: 14px; min-height: 28px; }
+    .info { font-size: 0.8rem; color: var(--sub); margin-bottom: 10px; }
+    .info a { color: #818cf8; cursor: pointer; text-decoration: underline; }
+
+    /* Kartu user */
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .kartu {
+      background: var(--kartu); border-radius: 12px; padding: 14px;
+      box-shadow: 0 2px 8px var(--bayangan);
+      border: 1px solid transparent;
+    }
+    body.gelap .kartu { border-color: var(--garis); }
+    .atas { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      background: #6366f1; color: white; font-weight: bold; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .identitas { flex: 1; min-width: 0; }
+    .nama { font-size: 0.95rem; font-weight: 600; word-break: break-word; }
+    .jabatan { font-size: 0.78rem; color: var(--sub); word-break: break-word; }
+    .aksi { display: flex; gap: 4px; }
+    .btn-add-user {
+      background: var(--badge-bg); color: var(--badge-teks); font-size: 0.75rem; font-weight: 600;
+      padding: 4px 9px; border-radius: 6px;
+    }
+    .btn-add-user:hover { background: #6366f1; color: white; }
+    .btn-edit {
+      background: var(--batal-bg); color: var(--batal-teks); font-size: 0.75rem;
+      padding: 4px 8px; border-radius: 6px;
+    }
+    .btn-hapus {
+      background: var(--hapus-bg); color: var(--hapus-teks); font-size: 0.75rem;
+      padding: 4px 8px; border-radius: 6px;
+    }
+
+    .detail {
+      font-size: 0.78rem; margin-bottom: 10px; padding: 8px 0;
+      border-top: 1px solid var(--garis); border-bottom: 1px solid var(--garis);
+    }
+    .detail div { display: flex; gap: 6px; margin-bottom: 3px; }
+    .detail div:last-child { margin-bottom: 0; }
+    .detail span:first-child { color: var(--sub); width: 78px; flex-shrink: 0; }
+    .detail span:last-child { word-break: break-word; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--badge-bg); color: var(--badge-teks);
+      padding: 3px 8px; border-radius: 999px;
+      font-size: 0.75rem; margin: 0 4px 4px 0;
+    }
+    .badge button { background: none; color: inherit; font-size: 0.9rem; line-height: 1; padding: 0; }
+    .badge button:hover { color: #ef4444; }
+    .tanpa-app { font-size: 0.75rem; color: var(--sub); }
+    .kosong { color: var(--sub); text-align: center; padding: 30px; grid-column: 1 / -1; }
+
+    /* Tampilan list (tabel) + Kontrol Geser Melayang (Sticky) */
+    .tabel-kontrol {
+      position: sticky;
+      bottom: 14px;
+      z-index: 15;
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--kartu);
+      border: 1px solid var(--garis);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+    .tabel-scroll-atas {
+      flex: 1; overflow-x: auto; overflow-y: hidden;
+      height: 12px; border-radius: 999px;
+      background: var(--batal-bg);
+    }
+    .tabel-scroll-atas::-webkit-scrollbar { height: 10px; }
+    .tabel-scroll-atas::-webkit-scrollbar-track { background: var(--batal-bg); border-radius: 999px; }
+    .tabel-scroll-atas::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 999px; }
+    .tabel-scroll-atas::-webkit-scrollbar-thumb:hover { background: #4f46e5; }
+    .tabel-scroll-isi { height: 1px; }
+    .btn-geser {
+      background: var(--kartu); color: var(--teks);
+      border: 2px solid var(--garis);
+      padding: 4px 10px; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+    }
+    .btn-geser:hover { border-color: #6366f1; }
+
+    .tabel-wrap {
+      background: var(--kartu); border-radius: 12px; overflow-x: auto;
+      box-shadow: 0 2px 8px var(--bayangan); border: 1px solid transparent;
+    }
+    body.gelap .tabel-wrap { border-color: var(--garis); }
+    .tabel-wrap.bisa-geser { cursor: grab; }
+    .tabel-wrap.sedang-geser { cursor: grabbing; user-select: none; }
+
+    .tabel { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 900px; }
+    .tabel th {
+      text-align: left; padding: 11px 12px; color: var(--sub); font-weight: 600;
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em;
+      border-bottom: 2px solid var(--garis); white-space: nowrap;
+    }
+    .tabel td { padding: 10px 12px; border-bottom: 1px solid var(--garis); vertical-align: top; }
+    .tabel tr:last-child td { border-bottom: none; }
+    .tabel tbody tr:hover { background: var(--batal-bg); }
+    .tabel .sel-nama { font-weight: 600; white-space: nowrap; }
+    .tabel .sel-aksi { white-space: nowrap; }
+    .tabel .sel-aksi button { margin-right: 4px; }
+    .tabel .sel-app { min-width: 160px; }
+
+    /* Kolom Nama tetap terlihat saat digeser ke kanan */
+    .tabel th:first-child,
+    .tabel td.sel-nama {
+      position: sticky; left: 0;
+      background: var(--kartu); z-index: 2;
+      border-right: 1px solid var(--garis);
+    }
+    .tabel th:first-child { z-index: 3; }
+    .tabel tbody tr:hover td.sel-nama { background: var(--batal-bg); }
+
+    /* Daftar access */
+    .item-app {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--garis); font-size: 0.9rem;
+    }
+    .item-app:last-child { border-bottom: none; }
+    .item-app small { color: var(--sub); margin-left: 8px; }
+    .aksi-app { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+    .item-app input { flex: 1; margin-bottom: 0; padding: 7px 10px; }
+    .item-app .btn-simpan, .item-app .btn-batal { padding: 6px 12px; font-size: 0.8rem; }
+
+    /* ===== Struktur Organisasi (Org Chart) + Collapse + Zoom ===== */
+    .org-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .org-toolbar .info { margin-bottom: 0; flex: 1; min-width: 220px; }
+    .org-aksi-kanan {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .btn-struktur {
+      background: var(--kartu); color: var(--teks);
+      border: 2px solid var(--garis);
+      padding: 6px 11px; border-radius: 10px;
+      font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn-struktur:hover { border-color: #6366f1; }
+    .zoom-kontrol {
+      display: inline-flex; align-items: center;
+      background: var(--kartu); border: 2px solid var(--garis);
+      border-radius: 10px; overflow: hidden; flex-shrink: 0;
+    }
+    .zoom-kontrol button {
+      background: transparent; color: var(--teks);
+      padding: 6px 12px; font-size: 0.85rem; font-weight: 700;
+      transition: background 0.15s;
+    }
+    .zoom-kontrol button:hover { background: var(--batal-bg); }
+    .zoom-kontrol #zoomLabel {
+      min-width: 54px; text-align: center; font-size: 0.8rem;
+      border-left: 1px solid var(--garis); border-right: 1px solid var(--garis);
+    }
+
+    .org-wrap {
+      background: var(--kartu);
+      border: 1px solid var(--garis);
+      border-radius: 14px;
+      padding: 30px 24px 40px;
+      overflow: auto;
+      max-height: 75vh;
+      box-shadow: 0 2px 8px var(--bayangan);
+    }
+    .org-tree {
+      display: inline-flex;
+      justify-content: center;
+      min-width: 100%;
+      zoom: 1;
+      transition: zoom 0.12s ease;
+    }
+    .org-tree ul {
+      padding-top: 26px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      list-style: none;
+    }
+    .org-tree > ul {
+      padding-top: 0;
+    }
+    .org-tree li {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      padding: 24px 4px 0;
+    }
+    .org-tree > ul > li {
+      padding-top: 0;
+    }
+    .org-tree li::before,
+    .org-tree li::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 50%;
+      border-top: 2px solid var(--garis);
+      width: 50%;
+      height: 24px;
+    }
+    .org-tree li::after {
+      right: auto;
+      left: 50%;
+      border-left: 2px solid var(--garis);
+    }
+    .org-tree li:only-child::after,
+    .org-tree li:only-child::before {
+      display: none;
+    }
+    .org-tree li:only-child {
+      padding-top: 0;
+    }
+    .org-tree li:first-child::before,
+    .org-tree li:last-child::after {
+      border: 0 none;
+    }
+    .org-tree li:last-child::before {
+      border-right: 2px solid var(--garis);
+      border-radius: 0 6px 0 0;
+    }
+    .org-tree li:first-child::after {
+      border-radius: 6px 0 0 0;
+    }
+    .org-tree > ul > li::before,
+    .org-tree > ul > li::after {
+      display: none;
+    }
+    .org-tree ul ul::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      border-left: 2px solid var(--garis);
+      width: 0;
+      height: 26px;
+    }
+    .org-tree li.terlipat > ul {
+      display: none;
+    }
+
+    .org-node {
+      position: relative;
+      background: var(--kartu);
+      border: 2px solid var(--garis);
+      border-radius: 14px;
+      padding: 14px 15px 16px;
+      width: 235px;
+      text-align: center;
+      box-shadow: 0 4px 12px var(--bayangan);
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+    .org-node:hover {
+      border-color: #6366f1;
+      transform: translateY(-2px);
+    }
+    .org-node.sorot {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.28);
+    }
+    .org-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: white; font-weight: 700; font-size: 1.05rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 8px;
+      box-shadow: 0 2px 6px rgba(99, 102, 241, 0.35);
+    }
+    .org-nama {
+      font-weight: 700; font-size: 0.94rem; line-height: 1.3;
+      color: var(--teks); word-break: break-word;
+      margin-bottom: 3px;
+    }
+    .org-role {
+      font-size: 0.78rem; color: var(--sub); line-height: 1.3;
+      word-break: break-word; margin-bottom: 8px;
+    }
+    .org-divisi-pill {
+      display: inline-block;
+      background: var(--batal-bg); color: var(--batal-teks);
+      padding: 2px 9px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600;
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      margin-bottom: 8px;
+    }
+    .org-apps {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+      padding-top: 8px; border-top: 1px solid var(--garis);
+    }
+    .org-apps .badge {
+      font-size: 0.68rem; padding: 2px 7px; margin: 0;
+    }
+    .btn-collapse {
+      position: absolute;
+      bottom: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 24px;
+      min-width: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: #6366f1;
+      color: white;
+      border: 2px solid var(--kartu);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      z-index: 4;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-collapse:hover {
+      background: #4f46e5;
+      transform: translateX(-50%) scale(1.08);
+    }
+    .org-tree li.terlipat > .org-node .btn-collapse {
+      background: #0ea5e9;
+    }
+
+    /* ===== Framework (SoA) ===== */
+    .fw-pilih { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .fw-opsi {
+      display: flex; align-items: center; gap: 12px; cursor: pointer;
+      background: var(--kartu); border: 2px solid var(--garis);
+      border-radius: 12px; padding: 12px 16px; min-width: 250px; flex: 1;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .fw-opsi:hover { border-color: #6366f1; }
+    .fw-opsi.aktif { border-color: #6366f1; background: var(--badge-bg); }
+    .fw-opsi input { width: 18px; height: 18px; accent-color: #6366f1; cursor: pointer; flex-shrink: 0; }
+    .fw-opsi b { display: block; font-size: 0.95rem; }
+    .fw-opsi small { display: block; color: var(--sub); font-size: 0.76rem; margin-top: 2px; }
+    .fw-opsi.aktif small { color: var(--badge-teks); }
+
+    .tabel-soa { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 1280px; }
+    .tabel-soa th {
+      text-align: left; padding: 11px 12px; color: var(--sub); font-weight: 600;
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em;
+      border-bottom: 2px solid var(--garis); white-space: nowrap;
+      position: sticky; top: 0; background: var(--kartu); z-index: 1;
+    }
+    .tabel-soa td { padding: 10px 12px; border-bottom: 1px solid var(--garis); vertical-align: top; }
+    .tabel-soa tr:last-child td { border-bottom: none; }
+    .tabel-soa tbody tr:hover { background: var(--batal-bg); }
+    .tabel-soa th:first-child,
+    .tabel-soa td.soa-no {
+      position: sticky; left: 0;
+      background: var(--kartu); z-index: 2;
+      border-right: 1px solid var(--garis);
+    }
+    .tabel-soa th:first-child { z-index: 3; }
+    .tabel-soa tbody tr:hover td.soa-no { background: var(--batal-bg); }
+    .soa-no { font-weight: 700; white-space: nowrap; color: #6366f1; }
+    .soa-annex { color: var(--sub); font-size: 0.78rem; min-width: 170px; }
+    .soa-ctrl { font-weight: 600; min-width: 220px; }
+    .soa-sel, .soa-just {
+      width: 100%; padding: 7px 9px; font-family: inherit; font-size: 0.82rem;
+      background: var(--input); color: var(--teks);
+      border: 2px solid var(--garis); border-radius: 8px; outline: none;
+    }
+    .soa-just { resize: vertical; min-height: 54px; min-width: 220px; }
+    .soa-sel:focus, .soa-just:focus { border-color: #6366f1; }
+    .soa-sel { min-width: 140px; }
+    .soa-sel.app-ya { border-color: #16a34a; color: #15803d; font-weight: 600; }
+    .soa-sel.app-tidak { border-color: #dc2626; color: #b91c1c; font-weight: 600; }
+    body.gelap .soa-sel.app-ya { color: #86efac; }
+    body.gelap .soa-sel.app-tidak { color: #fca5a5; }
+    .iso-cek {
+      display: flex; align-items: center; gap: 6px; font-size: 0.78rem;
+      margin-bottom: 5px; cursor: pointer; white-space: nowrap;
+    }
+    .iso-cek input { accent-color: #6366f1; width: 15px; height: 15px; cursor: pointer; }
+    .soa-file-sel { min-width: 200px; }
+    .file-item {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--badge-bg); color: var(--badge-teks);
+      border-radius: 8px; padding: 4px 8px; font-size: 0.76rem; margin-bottom: 4px;
+    }
+    .file-item span { flex: 1; word-break: break-all; }
+    .file-item button { background: none; color: inherit; font-size: 1rem; line-height: 1; padding: 0 2px; }
+    .file-item button:hover { color: #ef4444; }
+    .btn-upload {
+      background: transparent; color: #6366f1; border: 1px dashed #6366f1;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+    }
+    .btn-upload:hover { background: var(--badge-bg); }
+
+    /* ===== Modal Add User ke Access ===== */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 50;
+      background: rgba(0, 0, 0, 0.55);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-overlay.tampil { display: flex; }
+    .modal-box {
+      background: var(--kartu); color: var(--teks);
+      border: 1px solid var(--garis);
+      border-radius: 14px; width: 100%; max-width: 480px;
+      max-height: 85vh; display: flex; flex-direction: column;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 16px 18px; border-bottom: 1px solid var(--garis);
+    }
+    .modal-header h3 { font-size: 1rem; font-weight: 700; }
+    .modal-close {
+      background: transparent; color: var(--sub);
+      font-size: 1.4rem; line-height: 1; padding: 2px 6px; border-radius: 6px;
+    }
+    .modal-close:hover { background: var(--batal-bg); color: var(--teks); }
+    .modal-body {
+      padding: 14px 18px; display: flex; flex-direction: column; gap: 10px;
+      overflow: hidden; flex: 1;
+    }
+    .modal-body input[type="text"] {
+      width: 100%; padding: 9px 12px; font-size: 0.9rem;
+      background: var(--input); color: var(--teks);
+      border: 2px solid var(--garis); border-radius: 8px; outline: none;
+    }
+    .modal-body input[type="text"]:focus { border-color: #6366f1; }
+    .modal-aksi-cepat {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.8rem; color: var(--sub);
+    }
+    .modal-aksi-cepat button {
+      background: transparent; color: #6366f1; font-weight: 600; font-size: 0.8rem;
+      padding: 2px 4px;
+    }
+    .modal-aksi-cepat button:hover { text-decoration: underline; }
+    .modal-list {
+      overflow-y: auto; flex: 1; min-height: 120px; max-height: 320px;
+      border: 1px solid var(--garis); border-radius: 10px;
+    }
+    .modal-user-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-bottom: 1px solid var(--garis);
+      cursor: pointer; font-size: 0.88rem;
+    }
+    .modal-user-item:last-child { border-bottom: none; }
+    .modal-user-item:hover { background: var(--batal-bg); }
+    .modal-user-item.sudah { opacity: 0.6; cursor: default; }
+    .modal-user-item.sudah:hover { background: transparent; }
+    .modal-user-item input[type="checkbox"] {
+      width: 17px; height: 17px; accent-color: #6366f1; cursor: pointer; flex-shrink: 0;
+    }
+    .modal-user-info { flex: 1; min-width: 0; }
+    .modal-user-nama { font-weight: 600; }
+    .modal-user-sub { font-size: 0.76rem; color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .modal-footer {
+      display: flex; justify-content: flex-end; gap: 8px;
+      padding: 14px 18px; border-top: 1px solid var(--garis);
+    }
+
+    /* ===== Layar kecil ===== */
+    @media (max-width: 800px) {
+      .sidebar { transform: translateX(-100%); box-shadow: 4px 0 20px rgba(0,0,0,0.25); }
+      body.buka .sidebar { transform: none; }
+      body.buka .backdrop { display: block; }
+      .utama, body.tutup .utama { margin-left: 0; }
+      .topbar { padding: 12px 14px; }
+      .banner { padding: 10px 14px; }
+      .isi { padding: 16px 14px; }
+      .btn-tema { padding: 8px 10px; }
+      .cari-baris { flex-direction: column; }
+      .view-toggle button { padding: 9px 14px; flex: 1; }
+      .role-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LAYAR LOGIN -->
+  <div class="login-layar" id="layarLogin">
+    <form class="login-kartu" id="formLogin" onsubmit="prosesLogin(event)">
+      <div class="login-logo">🔐</div>
+      <h1>Access User</h1>
+      <div class="login-sub">Masuk untuk mengakses dashboard</div>
+      <div class="login-error" id="loginError">Username atau password salah.</div>
+      <label for="inUserLogin">Username</label>
+      <input type="text" id="inUserLogin" placeholder="Masukkan username" autocomplete="username" required>
+      <label for="inPassLogin">Password</label>
+      <input type="password" id="inPassLogin" placeholder="Masukkan password" autocomplete="current-password" required>
+      <button type="submit" class="btn-login">Masuk</button>
+      <div class="login-info">
+        <b>Admin:</b> admin / admin123 (Full akses)<br>
+        <b>User:</b> user / user123 (View only)
+      </div>
+    </form>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">🔐</div>
+      <div class="brand-teks">Access User<small>Manajemen user</small></div>
+    </div>
+    <nav class="nav">
+      <button id="menu-dashboard" onclick="bukaHalaman('dashboard')"><span class="ikon">📊</span> Dashboard</button>
+      <button id="menu-user" onclick="bukaHalaman('user')"><span class="ikon">👥</span> User</button>
+      <button id="menu-struktur" onclick="bukaHalaman('struktur')"><span class="ikon">🌳</span> Struktur</button>
+      <button id="menu-aplikasi" onclick="bukaHalaman('aplikasi')"><span class="ikon">📦</span> Access</button>
+      <button id="menu-framework" onclick="bukaHalaman('framework')"><span class="ikon">📋</span> Framework</button>
+      <button id="menu-backup" class="hanya-admin" onclick="bukaHalaman('backup')"><span class="ikon">💾</span> Backup</button>
+    </nav>
+    <div class="sidebar-bawah hanya-admin" id="statusSidebar"></div>
+  </aside>
+  <div class="backdrop" id="backdrop" onclick="tutupSidebarHP()"></div>
+
+  <!-- AREA UTAMA -->
+  <div class="utama">
+    <div class="topbar">
+      <button class="btn-menu" id="btnMenu" title="Buka/tutup menu">☰</button>
+      <div class="judul-halaman" id="judulHalaman">Dashboard</div>
+      <span class="role-badge" id="badgeRole"></span>
+      <button class="btn-tema" id="btnTema">🌙 Mode Gelap</button>
+      <button class="btn-keluar" onclick="logout()" title="Keluar dari akun">Keluar</button>
+    </div>
+
+    <div class="banner hanya-admin" id="banner">
+      <span>⚠️ Auto-backup belum aktif di sesi ini. Klik tombol agar perubahan kembali disimpan ke file backup.</span>
+      <button onclick="sambungUlang()">Aktifkan auto-backup</button>
+    </div>
+
+    <div class="isi">
+
+      <!-- HALAMAN: DASHBOARD -->
+      <div class="halaman" id="halaman-dashboard">
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="dua-kolom">
+          <div class="panel">
+            <h2>Access</h2>
+            <div id="chartApp"></div>
+          </div>
+          <div class="panel">
+            <h2>Divisi</h2>
+            <div id="chartDivisi"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALAMAN: DAFTAR USER -->
+      <div class="halaman" id="halaman-user">
+        <div class="toolbar">
+          <button class="btn-tambah" onclick="tambahUserBaru()">➕ Tambah User</button>
+          <button class="btn-excel" id="btnExport">⬇ Export Excel</button>
+          <button class="btn-excel" id="btnImport">⬆ Import Excel</button>
+          <button class="btn-excel" id="btnTemplate">📄 Template</button>
+          <input type="file" id="fileImport" accept=".xlsx,.xls,.csv" style="display:none">
+        </div>
+        <div class="cari-baris">
+          <select id="filterCari" title="Cari berdasarkan">
+            <option value="semua">Semua</option>
+            <option value="nama">Nama</option>
+            <option value="nik">NIK</option>
+            <option value="email">Email</option>
+            <option value="telepon">No Telepon</option>
+            <option value="divisi">Divisi</option>
+            <option value="role">Role</option>
+            <option value="atasan">Atasan</option>
+            <option value="access">Access</option>
+          </select>
+          <input id="cari" type="text" placeholder="Ketik kata kunci pencarian...">
+          <div class="view-toggle">
+            <button id="viewKartu" onclick="aturTampilan('kartu')">▦ Kartu</button>
+            <button id="viewList" onclick="aturTampilan('list')">☰ List</button>
+          </div>
+        </div>
+        <div id="daftar"></div>
+      </div>
+
+      <!-- HALAMAN: STRUKTUR ORGANISASI -->
+      <div class="halaman" id="halaman-struktur">
+        <div class="cari-baris">
+          <select id="filterDivisiStruktur" class="select-std" title="Filter Divisi">
+            <option value="">Semua Divisi</option>
+          </select>
+          <input id="cariStruktur" class="input-cari-std" type="text" placeholder="Cari nama atau jabatan di bagan struktur...">
+        </div>
+        <div class="org-toolbar">
+          <div class="info" id="infoStruktur">
+            💡 Klik kartu untuk edit user · Klik tombol <b>− / +</b> di bawah kartu untuk lipat/buka bawahan.
+          </div>
+          <div class="org-aksi-kanan">
+            <button type="button" class="btn-struktur" onclick="aturSemuaCollapse(true)">Tutup Semua</button>
+            <button type="button" class="btn-struktur" onclick="aturSemuaCollapse(false)">Buka Semua</button>
+            <div class="zoom-kontrol">
+              <button type="button" onclick="ubahZoomStruktur(-0.1)" title="Perkecil (Zoom Out)">−</button>
+              <button type="button" id="zoomLabel" onclick="resetZoomStruktur()" title="Reset ke 100%">100%</button>
+              <button type="button" onclick="ubahZoomStruktur(0.1)" title="Perbesar (Zoom In)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="org-wrap" id="wadahStruktur"></div>
+      </div>
+
+      <!-- HALAMAN: FORM TAMBAH / EDIT USER -->
+      <div class="halaman" id="halaman-form">
+        <div class="panel">
+          <h2 id="judulForm">Tambah User</h2>
+          <div class="form-grid">
+            <div>
+              <label>Nama</label>
+              <input id="inNama" type="text" placeholder="Contoh: Rina Putri">
+            </div>
+            <div>
+              <label>NIK</label>
+              <input id="inNik" type="text" placeholder="Contoh: 3174012345678901">
+            </div>
+            <div>
+              <label>Email</label>
+              <input id="inEmail" type="email" placeholder="Contoh: rina@perusahaan.com">
+            </div>
+            <div>
+              <label>Divisi</label>
+              <input id="inDivisi" type="text" placeholder="Contoh: Teknologi">
+            </div>
+            <div>
+              <label>Role/Jabatan</label>
+              <input id="inRole" type="text" placeholder="Contoh: Staff">
+            </div>
+            <div>
+              <label>No Telepon</label>
+              <input id="inTelepon" type="text" placeholder="Contoh: 081234567890">
+            </div>
+            <div>
+              <label>Atasan Langsung (untuk Struktur Organisasi)</label>
+              <select id="inAtasan"></select>
+            </div>
+          </div>
+
+          <label>Access yang diberikan</label>
+          <div class="baris-app">
+            <select id="selApp"></select>
+            <button class="btn-pilih" id="btnPilihApp">+ Tambahkan</button>
+          </div>
+          <div class="info" id="infoApp"></div>
+          <div class="terpilih" id="terpilih"></div>
+
+          <div class="form-aksi">
+            <button class="btn-simpan" id="btnSimpan">Simpan</button>
+            <button class="btn-batal" id="btnBatal">Batal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALAMAN: ACCESS -->
+      <div class="halaman" id="halaman-aplikasi">
+        <div class="panel hanya-admin">
+          <h2>Tambah Access</h2>
+          <label>Nama access</label>
+          <input id="inNamaApp" type="text" placeholder="Contoh: Slack">
+          <div class="form-aksi">
+            <button class="btn-simpan" id="btnSimpanApp">Tambah Access</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Daftar Access</h2>
+          <div id="daftarApp"></div>
+        </div>
+      </div>
+
+      <!-- HALAMAN: FRAMEWORK (SoA) -->
+      <div class="halaman" id="halaman-framework">
+        <div class="fw-pilih">
+          <label class="fw-opsi">
+            <input type="checkbox" id="fw27001" onchange="ubahFramework()">
+            <span><b>ISO 27001 : 2022</b><small>Annex A · 93 kontrol keamanan informasi</small></span>
+          </label>
+          <label class="fw-opsi">
+            <input type="checkbox" id="fw27701" onchange="ubahFramework()">
+            <span><b>ISO 27701 : 2019</b><small>Annex A &amp; B · 49 kontrol privasi (PII Controller &amp; Processor)</small></span>
+          </label>
+        </div>
+
+        <div class="stat-grid" id="statSoa"></div>
+
+        <div class="cari-baris">
+          <select id="filterAppSoa" class="select-std" title="Filter Applicability">
+            <option value="">Semua Applicability</option>
+            <option value="Applicable">Applicable</option>
+            <option value="Not Applicable">Not Applicable</option>
+            <option value="belum">Belum ditentukan</option>
+          </select>
+          <input id="cariSoa" class="input-cari-std" type="text" placeholder="Cari no annex, control, justification, atau nama file...">
+          <button class="btn-excel" id="btnExportSoa">⬇ Export Excel</button>
+        </div>
+        <div class="info" id="infoSoa"></div>
+
+        <div id="wadahSoa"></div>
+
+        <div class="info" style="margin-top:12px">
+          💡 Kolom <b>ISO</b> bisa diubah per baris oleh Admin (satu kontrol bisa mencakup lebih dari satu ISO).
+          Untuk <b>Implemented Control</b>, yang tersimpan hanya <b>nama file</b>; file aslinya tetap ada di laptop Anda.
+        </div>
+        <input type="file" id="fileSoa" multiple style="display:none">
+      </div>
+
+      <!-- HALAMAN: BACKUP -->
+      <div class="halaman" id="halaman-backup">
+        <div class="panel">
+          <h2>Auto-backup ke file JSON</h2>
+          <div id="statusBackup"></div>
+          <div class="form-aksi" id="aksiBackup"></div>
+          <p style="margin-top:14px">
+            Tips: simpan file di folder OneDrive atau Google Drive supaya backup ikut tersimpan di cloud.
+            Fitur ini hanya jalan di Chrome atau Edge, dan tidak di mode Incognito.
+          </p>
+        </div>
+        <div class="panel">
+          <h2>Backup &amp; Restore manual</h2>
+          <p>
+            <b>Backup sekarang</b> mengunduh semua data (user, access, dan Framework) ke satu file JSON.
+            <b>Restore</b> memuat file tersebut kembali dan menggantikan data yang ada.
+            Cara ini juga bisa dipakai untuk memindahkan data ke laptop atau browser lain.
+          </p>
+          <div class="form-aksi">
+            <button class="btn-utama" onclick="backupManual()">⬇ Backup sekarang</button>
+            <button class="btn-excel" onclick="document.getElementById('fileRestore').click()">⬆ Restore dari file JSON</button>
+            <input type="file" id="fileRestore" accept=".json,application/json" style="display:none">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL: ADD USER KE ACCESS -->
+  <div class="modal-overlay" id="modalUserAccess" onclick="if(event.target===this) tutupModalUserAccess()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="judulModalAccess">Add User</h3>
+        <button class="modal-close" onclick="tutupModalUserAccess()" title="Tutup">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="cariUserModal" placeholder="Cari nama, divisi, role, atau email...">
+        <div class="modal-aksi-cepat">
+          <span id="infoPilihModal">0 user dipilih</span>
+          <div>
+            <button type="button" onclick="pilihSemuaModal(true)">Pilih semua</button>
+            <span>·</span>
+            <button type="button" onclick="pilihSemuaModal(false)">Reset</button>
+          </div>
+        </div>
+        <div class="modal-list" id="listUserModal"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-batal" onclick="tutupModalUserAccess()">Batal</button>
+        <button class="btn-simpan" id="btnSimpanUserModal" onclick="simpanUserModal()" disabled>Tambahkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================
+    // ===== KONFIGURASI AKUN LOGIN (UBAH DI SINI) =====
+    // =====================================================
+    const AKUN_LOGIN = [
+      { username: "admin", password: "admin123", role: "admin", nama: "Admin" },
+      { username: "user", password: "user123", role: "user", nama: "User" }
+    ];
+
+    let sesiLogin = null;
+    function isAdmin() {
+      return sesiLogin && sesiLogin.role === "admin";
+    }
+
+    function terapkanSesi() {
+      const layar = document.getElementById("layarLogin");
+      const badge = document.getElementById("badgeRole");
+      const infoStruktur = document.getElementById("infoStruktur");
+
+      if (!sesiLogin) {
+        layar.classList.remove("sembunyi");
+        document.body.classList.remove("view-only");
+        document.getElementById("inUserLogin").focus();
+        return;
+      }
+
+      layar.classList.add("sembunyi");
+      const admin = isAdmin();
+      document.body.classList.toggle("view-only", !admin);
+
+      badge.textContent = admin ? "👑 Admin" : "👁️ View Only";
+      badge.className = "role-badge" + (admin ? "" : " view");
+
+      if (infoStruktur) {
+        infoStruktur.innerHTML = admin
+          ? `💡 Klik kartu untuk edit user · Klik tombol <b>− / +</b> di bawah kartu untuk lipat/buka bawahan.`
+          : `💡 Mode Lihat Saja · Klik tombol <b>− / +</b> di bawah kartu untuk lipat/buka bawahan.`;
+      }
+
+      bukaHalaman("dashboard");
+      if (admin) mulaiBackup();
+    }
+
+    function prosesLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById("inUserLogin").value.trim().toLowerCase();
+      const p = document.getElementById("inPassLogin").value;
+      const err = document.getElementById("loginError");
+
+      const cocok = AKUN_LOGIN.find(a => a.username.toLowerCase() === u && a.password === p);
+      if (!cocok) {
+        err.classList.add("tampil");
+        document.getElementById("inPassLogin").value = "";
+        document.getElementById("inPassLogin").focus();
+        return;
+      }
+
+      err.classList.remove("tampil");
+      sesiLogin = { username: cocok.username, role: cocok.role, nama: cocok.nama };
+      try { sessionStorage.setItem("sesi-login", JSON.stringify(sesiLogin)); } catch (ex) {}
+      document.getElementById("formLogin").reset();
+      terapkanSesi();
+    }
+
+    function logout() {
+      if (!confirm("Keluar dari sesi saat ini?")) return;
+      sesiLogin = null;
+      try { sessionStorage.removeItem("sesi-login"); } catch (ex) {}
+      terapkanSesi();
+    }
+
+    // ===== Data =====
+    const dataAwal = [
+      { nama: "Budi Santoso", nik: "3174010101900001", email: "budi@perusahaan.com", divisi: "Teknologi", role: "Head of Technology", telepon: "081234567801", atasan: "", aplikasi: ["Email", "Slack", "Jira"] },
+      { nama: "Siti Aminah", nik: "3174010202910002", email: "siti@perusahaan.com", divisi: "Keuangan", role: "Finance Manager", telepon: "081234567802", atasan: "", aplikasi: ["Email", "Akuntansi"] },
+      { nama: "Andi Wijaya", nik: "3174010303920003", email: "andi@perusahaan.com", divisi: "Teknologi", role: "UI Designer", telepon: "081234567803", atasan: "Budi Santoso", aplikasi: ["Email", "Slack", "GitHub", "Figma"] },
+      { nama: "Dewi Lestari", nik: "3174010404930004", email: "dewi@perusahaan.com", divisi: "SDM", role: "HR Officer", telepon: "081234567804", atasan: "", aplikasi: ["Email", "HRIS"] }
+    ];
+
+    var fileHandle = null;
+    var statusBackupNilai = "mati";
+    var waktuBackup = null;
+    var timerBackup = null;
+    var halamanSekarang = "dashboard";
+
+    function rapikan(list) {
+      return (Array.isArray(list) ? list : [])
+        .filter(u => u && typeof u === "object")
+        .map(u => ({
+          nama: String(u.nama || ""),
+          nik: String(u.nik || ""),
+          email: String(u.email || ""),
+          divisi: String(u.divisi || ""),
+          role: String(u.role || u.jabatan || ""),
+          telepon: String(u.telepon || ""),
+          atasan: String(u.atasan || ""),
+          aplikasi: (Array.isArray(u.aplikasi) ? u.aplikasi : []).map(a => String(a))
+        }));
+    }
+
+    function rapikanSoa(obj) {
+      const hasil = {};
+      if (!obj || typeof obj !== "object") return hasil;
+      Object.keys(obj).forEach(id => {
+        const s = obj[id];
+        if (!s || typeof s !== "object") return;
+        const o = {
+          app: (s.app === "Applicable" || s.app === "Not Applicable") ? s.app : "",
+          just: String(s.just || "")
+        };
+        if (Array.isArray(s.iso)) {
+          o.iso = s.iso.map(String).filter(x => x === "27001" || x === "27701");
+          if (o.iso.length === 0) delete o.iso;
+        }
+        o.files = (Array.isArray(s.files) ? s.files : [])
+          .filter(f => f && f.nama)
+          .map(f => ({ nama: String(f.nama), ukuran: Number(f.ukuran) || 0 }));
+        if (!o.app && !o.just && !o.iso && o.files.length === 0) return;
+        hasil[id] = o;
+      });
+      return hasil;
+    }
+
+    let data = dataAwal;
+    let apps = null;
+    let soa = {};
+    try {
+      const t = localStorage.getItem("akses-user");
+      if (t) data = JSON.parse(t);
+      const a = localStorage.getItem("akses-aplikasi");
+      if (a) apps = JSON.parse(a);
+      const s = localStorage.getItem("akses-soa");
+      if (s) soa = rapikanSoa(JSON.parse(s));
+    } catch (e) {}
+
+    data = rapikan(data);
+    if (!Array.isArray(apps)) apps = [];
+
+    function pastikanApps() {
+      data.forEach(u => u.aplikasi.forEach(a => {
+        if (!apps.some(x => x.toLowerCase() === a.toLowerCase())) apps.push(a);
+      }));
+    }
+    pastikanApps();
+
+    function simpanData() {
+      try {
+        localStorage.setItem("akses-user", JSON.stringify(data));
+        localStorage.setItem("akses-aplikasi", JSON.stringify(apps));
+        localStorage.setItem("akses-soa", JSON.stringify(soa));
+      } catch (e) {}
+      jadwalBackup();
+    }
+    simpanData();
+
+    function aman(teks) {
+      const d = document.createElement("div");
+      d.textContent = teks;
+      return d.innerHTML;
+    }
+
+    // ===== Mode gelap / terang =====
+    const btnTema = document.getElementById("btnTema");
+    function aturTema(gelap) {
+      document.body.classList.toggle("gelap", gelap);
+      btnTema.textContent = gelap ? "☀️ Mode Terang" : "🌙 Mode Gelap";
+      try { localStorage.setItem("tema-gelap", gelap ? "1" : "0"); } catch (e) {}
+    }
+    btnTema.onclick = () => aturTema(!document.body.classList.contains("gelap"));
+    try { if (localStorage.getItem("tema-gelap") === "1") aturTema(true); } catch (e) {}
+
+    // ===== Sidebar buka / tutup =====
+    const layarKecil = () => window.innerWidth <= 800;
+
+    document.getElementById("btnMenu").onclick = () => {
+      if (layarKecil()) {
+        document.body.classList.toggle("buka");
+      } else {
+        const tutup = document.body.classList.toggle("tutup");
+        try { localStorage.setItem("sidebar-tutup", tutup ? "1" : "0"); } catch (e) {}
+        setTimeout(sinkronLebarTabel, 260);
+      }
+    };
+
+    function tutupSidebarHP() {
+      document.body.classList.remove("buka");
+    }
+
+    try { if (localStorage.getItem("sidebar-tutup") === "1") document.body.classList.add("tutup"); } catch (e) {}
+
+    // ===== Pindah halaman =====
+    const judulHalaman = {
+      dashboard: "Dashboard",
+      user: "User",
+      form: "User",
+      struktur: "Struktur Organisasi",
+      aplikasi: "Access",
+      framework: "Framework (Statement of Applicability)",
+      backup: "Backup"
+    };
+    const menuAktif = {
+      dashboard: "dashboard",
+      user: "user",
+      form: "user",
+      struktur: "struktur",
+      aplikasi: "aplikasi",
+      framework: "framework",
+      backup: "backup"
+    };
+
+    function bukaHalaman(nama) {
+      if (!isAdmin() && (nama === "form" || nama === "backup")) {
+        nama = "dashboard";
+      }
+      halamanSekarang = nama;
+      ["dashboard", "user", "form", "struktur", "aplikasi", "framework", "backup"].forEach(h => {
+        document.getElementById("halaman-" + h).classList.toggle("tampil", h === nama);
+      });
+      ["dashboard", "user", "struktur", "aplikasi", "framework", "backup"].forEach(m => {
+        document.getElementById("menu-" + m).classList.toggle("aktif", m === menuAktif[nama]);
+      });
+      document.getElementById("judulHalaman").textContent = judulHalaman[nama];
+
+      if (nama === "dashboard") tampilDashboard();
+      if (nama === "user") tampilUser();
+      if (nama === "struktur") { isiDropdownDivisiStruktur(); tampilStruktur(); }
+      if (nama === "aplikasi") { editApp = null; tampilAplikasi(); }
+      if (nama === "framework") tampilFramework();
+      if (nama === "backup") perbaruiStatusBackup();
+
+      tutupSidebarHP();
+      window.scrollTo(0, 0);
+    }
+
+    // ===== Dashboard =====
+    function barisBar(label, jumlah, maks, tipeKlik = null) {
+      const persen = maks ? Math.round((jumlah / maks) * 100) : 0;
+      const klikAttr = tipeKlik
+        ? `class="bar-row bisa-klik" onclick="filterUserBy('${tipeKlik}', decodeURIComponent('${encodeURIComponent(label)}'))" title="Lihat user dengan ${tipeKlik} ${aman(label)}"`
+        : `class="bar-row"`;
+      return `
+      <div ${klikAttr}>
+        <span class="bar-label" title="${aman(label)}">${aman(label)}</span>
+        <div class="bar-track"><div class="bar-isi" style="width:${persen}%"></div></div>
+        <span class="bar-angka">${jumlah}</span>
+      </div>`;
+    }
+
+    function filterUserBy(tipe, nilai) {
+      filterCari.value = tipe;
+      cari.value = nilai;
+      bukaHalaman("user");
+    }
+
+    function tampilDashboard() {
+      const totalUser = data.length;
+      const totalApp = apps.length;
+      const totalAkses = data.reduce((n, u) => n + u.aplikasi.length, 0);
+      const tanpaAkses = data.filter(u => u.aplikasi.length === 0).length;
+
+      document.getElementById("statGrid").innerHTML = `
+        <div class="stat"><div class="ikon-stat">👥</div><div class="angka">${totalUser}</div><div class="label">Total User</div></div>
+        <div class="stat"><div class="ikon-stat">📦</div><div class="angka">${totalApp}</div><div class="label">Total Access</div></div>
+        <div class="stat"><div class="ikon-stat">🔑</div><div class="angka">${totalAkses}</div><div class="label">Total Access Diberikan</div></div>
+        <div class="stat"><div class="ikon-stat">⚠️</div><div class="angka">${tanpaAkses}</div><div class="label">User Tanpa Access</div></div>`;
+
+      const hitungApp = apps
+        .map(a => ({ nama: a, jumlah: data.filter(u => u.aplikasi.includes(a)).length }))
+        .sort((x, y) => y.jumlah - x.jumlah)
+        .slice(0, 8);
+      const maksApp = hitungApp.length ? hitungApp[0].jumlah : 0;
+      document.getElementById("chartApp").innerHTML = hitungApp.length
+        ? hitungApp.map(a => barisBar(a.nama, a.jumlah, maksApp, "access")).join("")
+        : `<div class="tanpa-app">Belum ada access.</div>`;
+
+      const peta = {};
+      data.forEach(u => {
+        const d = u.divisi || "(Belum diisi)";
+        peta[d] = (peta[d] || 0) + 1;
+      });
+      const hitungDivisi = Object.entries(peta).sort((x, y) => y[1] - x[1]);
+      const maksDivisi = hitungDivisi.length ? hitungDivisi[0][1] : 0;
+      document.getElementById("chartDivisi").innerHTML = hitungDivisi.length
+        ? hitungDivisi.map(([d, n]) => barisBar(d, n, maksDivisi, "divisi")).join("")
+        : `<div class="tanpa-app">Belum ada user.</div>`;
+    }
+
+    // ===== Halaman User (daftar) =====
+    const daftar = document.getElementById("daftar");
+    const cari = document.getElementById("cari");
+    const filterCari = document.getElementById("filterCari");
+
+    let tampilanUser = "kartu";
+    try {
+      const t = localStorage.getItem("tampilan-user");
+      if (t === "list" || t === "kartu") tampilanUser = t;
+    } catch (e) {}
+
+    function aturTampilan(v) {
+      tampilanUser = v;
+      try { localStorage.setItem("tampilan-user", v); } catch (e) {}
+      tampilUser();
+    }
+
+    function baris(label, nilai) {
+      return `<div><span>${label}</span><span>${nilai ? aman(nilai) : "-"}</span></div>`;
+    }
+
+    function badgeApp(u) {
+      return u.aplikasi.length
+        ? u.aplikasi.map(a => `<span class="badge">${aman(a)}</span>`).join("")
+        : `<span class="tanpa-app">Belum punya access</span>`;
+    }
+
+    function htmlKartu(u, i) {
+      return `
+      <div class="kartu">
+        <div class="atas">
+          <div class="avatar">${aman(u.nama[0] || "?").toUpperCase()}</div>
+          <div class="identitas">
+            <div class="nama">${aman(u.nama)}</div>
+            <div class="jabatan">${u.role ? aman(u.role) : "Role belum diisi"}</div>
+          </div>
+          <div class="aksi">
+            <button class="btn-edit" onclick="editUser(${i})">Edit</button>
+            <button class="btn-hapus" onclick="hapusUser(${i})">Hapus</button>
+          </div>
+        </div>
+        <div class="detail">
+          ${baris("NIK", u.nik)}
+          ${baris("Email", u.email)}
+          ${baris("No Telepon", u.telepon)}
+          ${baris("Divisi", u.divisi)}
+          ${baris("Atasan", u.atasan)}
+        </div>
+        ${badgeApp(u)}
+      </div>`;
+    }
+
+    function htmlBarisTabel(u, i) {
+      const s = v => v ? aman(v) : "-";
+      return `
+      <tr>
+        <td class="sel-nama">${aman(u.nama)}</td>
+        <td>${s(u.nik)}</td>
+        <td>${s(u.email)}</td>
+        <td>${s(u.telepon)}</td>
+        <td>${s(u.divisi)}</td>
+        <td>${s(u.role)}</td>
+        <td>${s(u.atasan)}</td>
+        <td class="sel-app">${badgeApp(u)}</td>
+        <td class="sel-aksi">
+          <button class="btn-edit" onclick="editUser(${i})">Edit</button>
+          <button class="btn-hapus" onclick="hapusUser(${i})">Hapus</button>
+        </td>
+      </tr>`;
+    }
+
+    function sinkronSatuTabel(wrapId, tabelId, kontrolId, isiId) {
+      const kontrol = document.getElementById(kontrolId);
+      const wrap = document.getElementById(wrapId);
+      const tabel = document.getElementById(tabelId);
+      const isi = document.getElementById(isiId);
+      if (!kontrol || !wrap || !tabel || !isi) return;
+
+      const perluGeser = tabel.scrollWidth > wrap.clientWidth + 2;
+      kontrol.style.display = perluGeser ? "flex" : "none";
+      wrap.classList.toggle("bisa-geser", perluGeser);
+      if (perluGeser) {
+        isi.style.width = tabel.scrollWidth + "px";
+      }
+    }
+
+    function sinkronLebarTabel() {
+      sinkronSatuTabel("tabelWrap", "tabelUser", "tabelKontrol", "scrollAtasIsi");
+      sinkronSatuTabel("tabelWrapSoa", "tabelSoa", "tabelKontrolSoa", "scrollAtasIsiSoa");
+    }
+
+    function pasangGeserTabel({ wrapId, tabelId, kontrolId, scrollId, isiId, kiriId, kananId }) {
+      const atas = document.getElementById(scrollId);
+      const wrap = document.getElementById(wrapId);
+      const kiri = document.getElementById(kiriId);
+      const kanan = document.getElementById(kananId);
+      if (!atas || !wrap) return;
+
+      let sedangSinkron = false;
+      atas.addEventListener("scroll", () => {
+        if (sedangSinkron) return;
+        sedangSinkron = true;
+        wrap.scrollLeft = atas.scrollLeft;
+        sedangSinkron = false;
+      });
+      wrap.addEventListener("scroll", () => {
+        if (sedangSinkron) return;
+        sedangSinkron = true;
+        atas.scrollLeft = wrap.scrollLeft;
+        sedangSinkron = false;
+      });
+
+      kiri.onclick = () => wrap.scrollBy({ left: -260, behavior: "smooth" });
+      kanan.onclick = () => wrap.scrollBy({ left: 260, behavior: "smooth" });
+
+      let menekan = false, mulaiX = 0, scrollAwal = 0;
+      wrap.addEventListener("mousedown", e => {
+        if (e.target.closest("button, a, input, select, textarea, label")) return;
+        menekan = true;
+        mulaiX = e.pageX - wrap.offsetLeft;
+        scrollAwal = wrap.scrollLeft;
+      });
+      const hentikanGeser = () => {
+        menekan = false;
+        wrap.classList.remove("sedang-geser");
+      };
+      wrap.addEventListener("mouseup", hentikanGeser);
+      wrap.addEventListener("mouseleave", hentikanGeser);
+      wrap.addEventListener("mousemove", e => {
+        if (!menekan) return;
+        const x = e.pageX - wrap.offsetLeft;
+        const jarak = x - mulaiX;
+        if (Math.abs(jarak) > 4) {
+          wrap.classList.add("sedang-geser");
+          wrap.scrollLeft = scrollAwal - jarak;
+        }
+      });
+
+      sinkronSatuTabel(wrapId, tabelId, kontrolId, isiId);
+    }
+
+    function aktifkanGeserTabel() {
+      pasangGeserTabel({
+        wrapId: "tabelWrap",
+        tabelId: "tabelUser",
+        kontrolId: "tabelKontrol",
+        scrollId: "scrollAtas",
+        isiId: "scrollAtasIsi",
+        kiriId: "btnGeserKiri",
+        kananId: "btnGeserKanan"
+      });
+    }
+
+    function aktifkanGeserSoa() {
+      pasangGeserTabel({
+        wrapId: "tabelWrapSoa",
+        tabelId: "tabelSoa",
+        kontrolId: "tabelKontrolSoa",
+        scrollId: "scrollAtasSoa",
+        isiId: "scrollAtasIsiSoa",
+        kiriId: "btnGeserKiriSoa",
+        kananId: "btnGeserKananSoa"
+      });
+    }
+
+    window.addEventListener("resize", sinkronLebarTabel);
+
+    function tampilUser() {
+      document.getElementById("viewKartu").classList.toggle("aktif", tampilanUser === "kartu");
+      document.getElementById("viewList").classList.toggle("aktif", tampilanUser === "list");
+
+      const k = cari.value.trim().toLowerCase();
+      const mode = filterCari.value;
+      const hasil = [];
+      data.forEach((u, i) => {
+        let cocok = true;
+        if (k) {
+          if (mode === "semua") {
+            const semuaTeks = [u.nama, u.nik, u.email, u.divisi, u.role, u.telepon, u.atasan, ...u.aplikasi]
+              .join(" ").toLowerCase();
+            cocok = semuaTeks.includes(k);
+          } else if (mode === "access") {
+            cocok = u.aplikasi.some(a => a.toLowerCase().includes(k));
+          } else if (mode === "divisi" && k === "(belum diisi)") {
+            cocok = !u.divisi.trim();
+          } else {
+            cocok = String(u[mode] || "").toLowerCase().includes(k);
+          }
+        }
+        if (cocok) hasil.push({ u, i });
+      });
+
+      if (hasil.length === 0) {
+        daftar.innerHTML = `<div class="kosong">Tidak ada user yang cocok.</div>`;
+        return;
+      }
+
+      if (tampilanUser === "list") {
+        daftar.innerHTML = `
+        <div class="tabel-wrap" id="tabelWrap">
+          <table class="tabel" id="tabelUser">
+            <thead>
+              <tr>
+                <th>Nama</th><th>NIK</th><th>Email</th><th>No Telepon</th>
+                <th>Divisi</th><th>Role/Jabatan</th><th>Atasan</th>
+                <th>Access</th><th class="kol-aksi">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>${hasil.map(h => htmlBarisTabel(h.u, h.i)).join("")}</tbody>
+          </table>
+        </div>
+        <div class="tabel-kontrol" id="tabelKontrol" style="display:none">
+          <button type="button" class="btn-geser" id="btnGeserKiri" title="Geser ke kiri">◀</button>
+          <div class="tabel-scroll-atas" id="scrollAtas">
+            <div class="tabel-scroll-isi" id="scrollAtasIsi"></div>
+          </div>
+          <button type="button" class="btn-geser" id="btnGeserKanan" title="Geser ke kanan">▶</button>
+        </div>`;
+        aktifkanGeserTabel();
+      } else {
+        daftar.innerHTML = `<div class="grid">${hasil.map(h => htmlKartu(h.u, h.i)).join("")}</div>`;
+      }
+    }
+
+    function hapusUser(i) {
+      if (!isAdmin()) return;
+      const namaHapus = data[i].nama;
+      if (confirm("Hapus user " + namaHapus + "?")) {
+        data.splice(i, 1);
+        data.forEach(u => {
+          if (u.atasan.toLowerCase() === namaHapus.toLowerCase()) u.atasan = "";
+        });
+        simpanData();
+        tampilUser();
+      }
+    }
+
+    cari.addEventListener("input", tampilUser);
+    filterCari.addEventListener("change", tampilUser);
+
+    // ===== Struktur Organisasi + Collapse + Zoom =====
+    const filterDivisiStruktur = document.getElementById("filterDivisiStruktur");
+    const cariStruktur = document.getElementById("cariStruktur");
+    const wadahStruktur = document.getElementById("wadahStruktur");
+    const zoomLabel = document.getElementById("zoomLabel");
+    let zoomStruktur = 1;
+    let nodeTerlipat = new Set();
+
+    function terapkanZoomStruktur() {
+      const tree = wadahStruktur.querySelector(".org-tree");
+      if (tree) tree.style.zoom = zoomStruktur;
+      if (zoomLabel) zoomLabel.textContent = Math.round(zoomStruktur * 100) + "%";
+    }
+
+    function ubahZoomStruktur(delta) {
+      zoomStruktur = Math.min(1.5, Math.max(0.3, Math.round((zoomStruktur + delta) * 10) / 10));
+      terapkanZoomStruktur();
+    }
+
+    function resetZoomStruktur() {
+      zoomStruktur = 1;
+      terapkanZoomStruktur();
+    }
+
+    function toggleCollapseNode(event, idx) {
+      event.stopPropagation();
+      if (nodeTerlipat.has(idx)) nodeTerlipat.delete(idx);
+      else nodeTerlipat.add(idx);
+      tampilStruktur();
+    }
+
+    function aturSemuaCollapse(lipat) {
+      nodeTerlipat.clear();
+      if (lipat) {
+        data.forEach((u, idx) => {
+          const punyaBawahan = data.some((lain, j) => j !== idx && lain.atasan.trim().toLowerCase() === u.nama.trim().toLowerCase());
+          if (punyaBawahan) nodeTerlipat.add(idx);
+        });
+      }
+      tampilStruktur();
+    }
+
+    wadahStruktur.addEventListener("wheel", e => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      ubahZoomStruktur(e.deltaY < 0 ? 0.1 : -0.1);
+    }, { passive: false });
+
+    function isiDropdownDivisiStruktur() {
+      const sebelum = filterDivisiStruktur.value;
+      const setDivisi = new Set();
+      data.forEach(u => {
+        if (u.divisi.trim()) setDivisi.add(u.divisi.trim());
+      });
+      const listDivisi = Array.from(setDivisi).sort();
+      filterDivisiStruktur.innerHTML = `<option value="">Semua Divisi</option>` +
+        listDivisi.map(d => `<option value="${aman(d)}">${aman(d)}</option>`).join("");
+      if (listDivisi.includes(sebelum)) filterDivisiStruktur.value = sebelum;
+    }
+
+    function hitungTotalBawahan(idx, anakMap, dikunjungi = new Set()) {
+      if (dikunjungi.has(idx)) return 0;
+      const jejak = new Set(dikunjungi);
+      jejak.add(idx);
+      const anak = anakMap.get(idx) || [];
+      return anak.reduce((total, b) => total + 1 + hitungTotalBawahan(b.idx, anakMap, jejak), 0);
+    }
+
+    function renderNodeStruktur(item, anakMap, keyword, dikunjungi) {
+      if (dikunjungi.has(item.idx)) return "";
+      const jejakBaru = new Set(dikunjungi);
+      jejakBaru.add(item.idx);
+
+      const u = item.u;
+      const bawahan = anakMap.get(item.idx) || [];
+      const terlipat = bawahan.length > 0 && nodeTerlipat.has(item.idx);
+      const cocok = keyword && (
+        u.nama.toLowerCase().includes(keyword) ||
+        u.role.toLowerCase().includes(keyword) ||
+        u.divisi.toLowerCase().includes(keyword)
+      );
+
+      const badges = u.aplikasi.slice(0, 3).map(a => `<span class="badge">${aman(a)}</span>`).join("");
+      const sisaBadge = u.aplikasi.length > 3 ? `<span class="badge">+${u.aplikasi.length - 3}</span>` : "";
+
+      const totalBawahan = bawahan.length ? hitungTotalBawahan(item.idx, anakMap) : 0;
+      const tombolCollapse = bawahan.length
+        ? `<button type="button" class="btn-collapse" onclick="toggleCollapseNode(event, ${item.idx})" title="${terlipat ? "Buka cabang (" + totalBawahan + " bawahan)" : "Lipat cabang"}">${terlipat ? "+" + totalBawahan : "−"}</button>`
+        : "";
+
+      const htmlAnak = bawahan.length
+        ? `<ul>${bawahan.map(b => renderNodeStruktur(b, anakMap, keyword, jejakBaru)).join("")}</ul>`
+        : "";
+
+      const klikNode = isAdmin() ? `onclick="editUser(${item.idx})" title="Klik untuk edit user ini"` : "";
+
+      return `
+      <li class="${terlipat ? "terlipat" : ""}">
+        <div class="org-node ${cocok ? "sorot" : ""}" ${klikNode}>
+          <div class="org-avatar">${aman(u.nama[0] || "?").toUpperCase()}</div>
+          <div class="org-nama">${aman(u.nama)}</div>
+          <div class="org-role">${u.role ? aman(u.role) : "Role belum diisi"}</div>
+          <div class="org-divisi-pill">${u.divisi ? aman(u.divisi) : "Tanpa Divisi"}</div>
+          <div class="org-apps">
+            ${u.aplikasi.length ? badges + sisaBadge : `<span class="tanpa-app">Belum ada access</span>`}
+          </div>
+          ${tombolCollapse}
+        </div>
+        ${htmlAnak}
+      </li>`;
+    }
+
+    function tampilStruktur() {
+      const divFilter = filterDivisiStruktur.value;
+      const keyword = cariStruktur.value.trim().toLowerCase();
+
+      const aktifList = data
+        .map((u, idx) => ({ u, idx }))
+        .filter(item => !divFilter || item.u.divisi.trim() === divFilter);
+
+      if (aktifList.length === 0) {
+        wadahStruktur.innerHTML = `<div class="kosong">Belum ada data user untuk ditampilkan di struktur.</div>`;
+        return;
+      }
+
+      const petaNama = new Map();
+      aktifList.forEach(item => {
+        const key = item.u.nama.trim().toLowerCase();
+        if (key && !petaNama.has(key)) petaNama.set(key, item.idx);
+      });
+
+      const anakMap = new Map();
+      aktifList.forEach(item => anakMap.set(item.idx, []));
+
+      const akar = [];
+      aktifList.forEach(item => {
+        const namaAtasan = item.u.atasan.trim().toLowerCase();
+        const idxAtasan = namaAtasan ? petaNama.get(namaAtasan) : undefined;
+        if (idxAtasan !== undefined && idxAtasan !== item.idx) {
+          anakMap.get(idxAtasan).push(item);
+        } else {
+          akar.push(item);
+        }
+      });
+
+      if (keyword) {
+        aktifList.forEach(item => {
+          const cocok = item.u.nama.toLowerCase().includes(keyword) ||
+            item.u.role.toLowerCase().includes(keyword) ||
+            item.u.divisi.toLowerCase().includes(keyword);
+          if (cocok) {
+            let curr = item;
+            const cek = new Set();
+            while (curr && !cek.has(curr.idx)) {
+              cek.add(curr.idx);
+              const idxA = petaNama.get(curr.u.atasan.trim().toLowerCase());
+              if (idxA !== undefined) {
+                nodeTerlipat.delete(idxA);
+                curr = aktifList.find(x => x.idx === idxA);
+              } else {
+                break;
+              }
+            }
+          }
+        });
+      }
+
+      const htmlPohon = akar.map(r => renderNodeStruktur(r, anakMap, keyword, new Set())).join("");
+      wadahStruktur.innerHTML = `<div class="org-tree"><ul>${htmlPohon}</ul></div>`;
+      terapkanZoomStruktur();
+    }
+
+    filterDivisiStruktur.addEventListener("change", tampilStruktur);
+    cariStruktur.addEventListener("input", tampilStruktur);
+
+    // ===== Export / Import Excel =====
+    const KOLOM = ["Nama", "NIK", "Email", "Divisi", "Role/Jabatan", "No Telepon", "Atasan", "Access"];
+
+    function cekLibrary() {
+      if (typeof XLSX === "undefined") {
+        alert("Fitur Excel butuh koneksi internet saat halaman dibuka (untuk memuat library Excel). Sambungkan internet lalu refresh halaman dengan F5.");
+        return false;
+      }
+      return true;
+    }
+
+    function buatFile(baris, namaFile) {
+      const ws = XLSX.utils.aoa_to_sheet([KOLOM, ...baris]);
+      ws["!cols"] = [{ wch: 24 }, { wch: 20 }, { wch: 30 }, { wch: 18 }, { wch: 22 }, { wch: 16 }, { wch: 24 }, { wch: 40 }];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "User");
+      XLSX.writeFile(wb, namaFile);
+    }
+
+    document.getElementById("btnExport").onclick = () => {
+      if (!cekLibrary()) return;
+      if (data.length === 0) { alert("Belum ada user untuk di-export."); return; }
+      const baris = data.map(u => [u.nama, u.nik, u.email, u.divisi, u.role, u.telepon, u.atasan, u.aplikasi.join(", ")]);
+      buatFile(baris, "daftar-user.xlsx");
+    };
+
+    document.getElementById("btnTemplate").onclick = () => {
+      if (!isAdmin() || !cekLibrary()) return;
+      buatFile([
+        ["Contoh Nama", "3174012345678901", "contoh@perusahaan.com", "Teknologi", "Staff", "081234567890", "Budi Santoso", "Email, Slack"]
+      ], "template-import-user.xlsx");
+    };
+
+    const fileImport = document.getElementById("fileImport");
+    document.getElementById("btnImport").onclick = () => {
+      if (!isAdmin() || !cekLibrary()) return;
+      fileImport.value = "";
+      fileImport.click();
+    };
+
+    function ambil(row, namaKolom) {
+      for (const key of Object.keys(row)) {
+        if (namaKolom.includes(key.trim().toLowerCase())) return String(row[key]).trim();
+      }
+      return "";
+    }
+
+    fileImport.addEventListener("change", () => {
+      if (!isAdmin()) return;
+      const file = fileImport.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const wb = XLSX.read(e.target.result, { type: "array" });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(sheet, { defval: "", raw: false });
+
+          let tambah = 0, ubah = 0, lewat = 0, appBaru = 0;
+
+          rows.forEach(r => {
+            const nama = ambil(r, ["nama", "name"]);
+            if (!nama) { lewat++; return; }
+            const nik = ambil(r, ["nik"]);
+            const email = ambil(r, ["email", "e-mail"]);
+            const aplikasi = ambil(r, ["access", "aplikasi", "application", "applications"])
+              .split(/[,;]/).map(a => a.trim()).filter(a => a);
+
+            const aplikasiFix = [];
+            aplikasi.forEach(a => {
+              let ada = apps.find(x => x.toLowerCase() === a.toLowerCase());
+              if (!ada) { apps.push(a); ada = a; appBaru++; }
+              if (!aplikasiFix.includes(ada)) aplikasiFix.push(ada);
+            });
+
+            const user = {
+              nama,
+              nik,
+              email,
+              divisi: ambil(r, ["divisi", "division"]),
+              role: ambil(r, ["role/jabatan", "role", "jabatan", "position", "title"]),
+              telepon: ambil(r, ["no telepon", "telepon", "no telp", "no. telepon", "no hp", "phone"]),
+              atasan: ambil(r, ["atasan", "manager", "supervisor", "laporan ke"]),
+              aplikasi: aplikasiFix
+            };
+
+            let idx = -1;
+            if (nik) idx = data.findIndex(u => u.nik && u.nik === nik);
+            if (idx < 0 && email) idx = data.findIndex(u => u.email && u.email.toLowerCase() === email.toLowerCase());
+            if (idx < 0 && !nik && !email) idx = data.findIndex(u => u.nama.toLowerCase() === nama.toLowerCase());
+
+            if (idx >= 0) { data[idx] = user; ubah++; }
+            else { data.push(user); tambah++; }
+          });
+
+          simpanData();
+          tampilUser();
+          alert(
+            "Import selesai.\n" +
+            "• User baru ditambahkan: " + tambah + "\n" +
+            "• User diperbarui: " + ubah + "\n" +
+            "• Access baru ditambahkan: " + appBaru + "\n" +
+            "• Baris dilewati (nama kosong): " + lewat
+          );
+        } catch (err) {
+          alert("File tidak bisa dibaca. Pastikan formatnya .xlsx atau .csv dengan kolom: " + KOLOM.join(", ") + ".");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    // ===== Form Tambah / Edit User =====
+    const judulForm = document.getElementById("judulForm");
+    const inNama = document.getElementById("inNama");
+    const inNik = document.getElementById("inNik");
+    const inEmail = document.getElementById("inEmail");
+    const inDivisi = document.getElementById("inDivisi");
+    const inRole = document.getElementById("inRole");
+    const inTelepon = document.getElementById("inTelepon");
+    const inAtasan = document.getElementById("inAtasan");
+    const selApp = document.getElementById("selApp");
+    const infoApp = document.getElementById("infoApp");
+    const terpilihEl = document.getElementById("terpilih");
+    let indexEdit = null;
+    let pilihan = [];
+    let asalSebelumForm = "user";
+
+    function isiDropdownAtasan(nilaiTerpilih = "") {
+      const opsi = data
+        .filter((u, idx) => idx !== indexEdit && u.nama.trim())
+        .map(u => {
+          const ket = [u.role, u.divisi].filter(Boolean).join(" - ");
+          const label = ket ? `${u.nama} (${ket})` : u.nama;
+          return `<option value="${aman(u.nama)}">${aman(label)}</option>`;
+        })
+        .join("");
+      inAtasan.innerHTML = `<option value="">-- Tidak ada / Pimpinan Tertinggi --</option>` + opsi;
+      inAtasan.value = nilaiTerpilih || "";
+    }
+
+    function tampilPilihan() {
+      const sisa = apps.filter(a => !pilihan.includes(a));
+      if (apps.length === 0) {
+        selApp.innerHTML = `<option value="">(Belum ada access)</option>`;
+        infoApp.innerHTML = `Daftar access masih kosong. <a onclick="bukaHalaman('aplikasi')">Tambah access dulu di menu Access</a>.`;
+      } else if (sisa.length === 0) {
+        selApp.innerHTML = `<option value="">(Semua access sudah dipilih)</option>`;
+        infoApp.textContent = "";
+      } else {
+        selApp.innerHTML = `<option value="">-- Pilih access --</option>` +
+          sisa.map(a => `<option value="${aman(a)}">${aman(a)}</option>`).join("");
+        infoApp.textContent = "";
+      }
+      terpilihEl.innerHTML = pilihan.length
+        ? pilihan.map((a, j) => `
+            <span class="badge">${aman(a)}
+              <button title="Hapus" onclick="buangPilihan(${j})">×</button>
+            </span>`).join("")
+        : `<span class="tanpa-app">Belum ada access dipilih</span>`;
+    }
+
+    function buangPilihan(j) {
+      pilihan.splice(j, 1);
+      tampilPilihan();
+    }
+
+    document.getElementById("btnPilihApp").onclick = () => {
+      const v = selApp.value;
+      if (!v) return;
+      pilihan.push(v);
+      tampilPilihan();
+    };
+
+    function kosongkanForm() {
+      inNama.value = "";
+      inNik.value = "";
+      inEmail.value = "";
+      inDivisi.value = "";
+      inRole.value = "";
+      inTelepon.value = "";
+      inAtasan.value = "";
+      pilihan = [];
+      indexEdit = null;
+    }
+
+    function tambahUserBaru() {
+      if (!isAdmin()) return;
+      asalSebelumForm = halamanSekarang === "struktur" ? "struktur" : "user";
+      kosongkanForm();
+      judulForm.textContent = "Tambah User";
+      isiDropdownAtasan("");
+      tampilPilihan();
+      bukaHalaman("form");
+      inNama.focus();
+    }
+
+    function editUser(i) {
+      if (!isAdmin()) return;
+      asalSebelumForm = halamanSekarang === "struktur" ? "struktur" : "user";
+      const u = data[i];
+      kosongkanForm();
+      indexEdit = i;
+      judulForm.textContent = "Edit User";
+      inNama.value = u.nama;
+      inNik.value = u.nik;
+      inEmail.value = u.email;
+      inDivisi.value = u.divisi;
+      inRole.value = u.role;
+      inTelepon.value = u.telepon;
+      isiDropdownAtasan(u.atasan);
+      pilihan = u.aplikasi.filter(a => apps.includes(a));
+      tampilPilihan();
+      bukaHalaman("form");
+      inNama.focus();
+    }
+
+    document.getElementById("btnBatal").onclick = () => {
+      kosongkanForm();
+      bukaHalaman(asalSebelumForm);
+    };
+
+    document.getElementById("btnSimpan").onclick = () => {
+      if (!isAdmin()) return;
+      const nama = inNama.value.trim();
+      if (!nama) { alert("Nama harus diisi."); return; }
+      const nik = inNik.value.trim();
+      const email = inEmail.value.trim();
+      if (email && !email.includes("@")) { alert("Format email tidak valid."); return; }
+
+      if (nik && data.some((u, i) => i !== indexEdit && u.nik === nik)) {
+        alert("NIK " + nik + " sudah dipakai user lain.");
+        return;
+      }
+
+      const namaLama = indexEdit !== null ? data[indexEdit].nama : null;
+      const user = {
+        nama,
+        nik,
+        email,
+        divisi: inDivisi.value.trim(),
+        role: inRole.value.trim(),
+        telepon: inTelepon.value.trim(),
+        atasan: inAtasan.value.trim(),
+        aplikasi: [...pilihan]
+      };
+
+      if (indexEdit !== null) {
+        data[indexEdit] = user;
+        if (namaLama && namaLama !== nama) {
+          data.forEach(u => {
+            if (u.atasan === namaLama) u.atasan = nama;
+          });
+        }
+      } else {
+        data.push(user);
+      }
+
+      simpanData();
+      kosongkanForm();
+      bukaHalaman(asalSebelumForm);
+    };
+
+    // ===== Halaman Access =====
+    const inNamaApp = document.getElementById("inNamaApp");
+    const daftarApp = document.getElementById("daftarApp");
+    let editApp = null;
+
+    function tampilAplikasi() {
+      if (apps.length === 0) {
+        daftarApp.innerHTML = `<div class="tanpa-app">Belum ada access.</div>`;
+        return;
+      }
+      daftarApp.innerHTML = apps.map((a, i) => {
+        if (editApp === i && isAdmin()) {
+          return `
+          <div class="item-app">
+            <input id="inEditApp" type="text" value="${aman(a).replace(/"/g, "&quot;")}"
+              onkeydown="if(event.key==='Enter') simpanEditApp(${i}); if(event.key==='Escape') batalEditApp();">
+            <div class="aksi-app">
+              <button class="btn-simpan" onclick="simpanEditApp(${i})">Simpan</button>
+              <button class="btn-batal" onclick="batalEditApp()">Batal</button>
+            </div>
+          </div>`;
+        }
+        const jumlah = data.filter(u => u.aplikasi.includes(a)).length;
+        return `
+        <div class="item-app">
+          <div>${aman(a)}<small>${jumlah} user</small></div>
+          <div class="aksi-app">
+            <button class="btn-add-user" onclick="bukaModalUserAccess(${i})">+ Add User</button>
+            <button class="btn-edit" onclick="mulaiEditApp(${i})">Edit</button>
+            <button class="btn-hapus" onclick="hapusAplikasi(${i})">Hapus</button>
+          </div>
+        </div>`;
+      }).join("");
+
+      if (editApp !== null) {
+        const el = document.getElementById("inEditApp");
+        if (el) { el.focus(); el.select(); }
+      }
+    }
+
+    function tambahAplikasi() {
+      if (!isAdmin()) return;
+      const nama = inNamaApp.value.trim();
+      if (!nama) { alert("Nama access harus diisi."); return; }
+      if (apps.some(a => a.toLowerCase() === nama.toLowerCase())) {
+        alert("Access tersebut sudah ada.");
+        return;
+      }
+      apps.push(nama);
+      simpanData();
+      inNamaApp.value = "";
+      editApp = null;
+      tampilAplikasi();
+      inNamaApp.focus();
+    }
+
+    document.getElementById("btnSimpanApp").onclick = tambahAplikasi;
+    inNamaApp.addEventListener("keydown", e => { if (e.key === "Enter") tambahAplikasi(); });
+
+    function mulaiEditApp(i) {
+      if (!isAdmin()) return;
+      editApp = i;
+      tampilAplikasi();
+    }
+
+    function batalEditApp() {
+      editApp = null;
+      tampilAplikasi();
+    }
+
+    function simpanEditApp(i) {
+      if (!isAdmin()) return;
+      const namaBaru = document.getElementById("inEditApp").value.trim();
+      const namaLama = apps[i];
+      if (!namaBaru) { alert("Nama access harus diisi."); return; }
+
+      const kembar = apps.some((a, j) => j !== i && a.toLowerCase() === namaBaru.toLowerCase());
+      if (kembar) { alert("Access dengan nama tersebut sudah ada."); return; }
+
+      if (namaBaru !== namaLama) {
+        apps[i] = namaBaru;
+        data.forEach(u => {
+          u.aplikasi = u.aplikasi.map(a => a === namaLama ? namaBaru : a);
+        });
+        simpanData();
+      }
+      editApp = null;
+      tampilAplikasi();
+    }
+
+    function hapusAplikasi(i) {
+      if (!isAdmin()) return;
+      const nama = apps[i];
+      const jumlah = data.filter(u => u.aplikasi.includes(nama)).length;
+      const pesan = jumlah
+        ? `Access "${nama}" dipakai ${jumlah} user. Kalau dihapus, access user tersebut ikut hilang. Lanjutkan?`
+        : `Hapus access "${nama}"?`;
+      if (!confirm(pesan)) return;
+      apps.splice(i, 1);
+      data.forEach(u => { u.aplikasi = u.aplikasi.filter(a => a !== nama); });
+      editApp = null;
+      simpanData();
+      tampilAplikasi();
+    }
+
+    // ===== Modal Add User ke Access (Multi-select) =====
+    const modalUserAccess = document.getElementById("modalUserAccess");
+    const cariUserModal = document.getElementById("cariUserModal");
+    const listUserModal = document.getElementById("listUserModal");
+    const infoPilihModal = document.getElementById("infoPilihModal");
+    const btnSimpanUserModal = document.getElementById("btnSimpanUserModal");
+    let targetAccessModal = null;
+    let pilihanUserModal = new Set();
+
+    function bukaModalUserAccess(i) {
+      if (!isAdmin()) return;
+      targetAccessModal = apps[i];
+      pilihanUserModal = new Set();
+      document.getElementById("judulModalAccess").textContent = "Add User ke " + targetAccessModal;
+      cariUserModal.value = "";
+      renderListUserModal();
+      modalUserAccess.classList.add("tampil");
+      cariUserModal.focus();
+    }
+
+    function tutupModalUserAccess() {
+      modalUserAccess.classList.remove("tampil");
+      targetAccessModal = null;
+      pilihanUserModal.clear();
+    }
+
+    function perbaruiInfoModal() {
+      const jml = pilihanUserModal.size;
+      infoPilihModal.textContent = jml + " user dipilih";
+      btnSimpanUserModal.disabled = jml === 0;
+      btnSimpanUserModal.textContent = jml > 0 ? `Tambahkan (${jml} User)` : "Tambahkan";
+    }
+
+    function toggleUserModal(idx) {
+      if (pilihanUserModal.has(idx)) pilihanUserModal.delete(idx);
+      else pilihanUserModal.add(idx);
+      perbaruiInfoModal();
+    }
+
+    function pilihSemuaModal(pilih) {
+      const k = cariUserModal.value.trim().toLowerCase();
+      data.forEach((u, idx) => {
+        if (u.aplikasi.includes(targetAccessModal)) return;
+        const teks = [u.nama, u.divisi, u.role, u.email].join(" ").toLowerCase();
+        if (!k || teks.includes(k)) {
+          if (pilih) pilihanUserModal.add(idx);
+          else pilihanUserModal.delete(idx);
+        }
+      });
+      renderListUserModal();
+    }
+
+    function renderListUserModal() {
+      if (!targetAccessModal) return;
+      const k = cariUserModal.value.trim().toLowerCase();
+      const daftarTampil = [];
+      data.forEach((u, idx) => {
+        const teks = [u.nama, u.divisi, u.role, u.email].join(" ").toLowerCase();
+        if (!k || teks.includes(k)) {
+          daftarTampil.push({ u, idx, sudah: u.aplikasi.includes(targetAccessModal) });
+        }
+      });
+
+      daftarTampil.sort((a, b) => Number(a.sudah) - Number(b.sudah));
+
+      if (daftarTampil.length === 0) {
+        listUserModal.innerHTML = `<div class="kosong" style="padding:20px">Tidak ada user yang cocok.</div>`;
+      } else {
+        listUserModal.innerHTML = daftarTampil.map(({ u, idx, sudah }) => {
+          const sub = [u.divisi, u.role, u.email].filter(Boolean).join(" • ") || "-";
+          if (sudah) {
+            return `
+            <label class="modal-user-item sudah">
+              <input type="checkbox" checked disabled>
+              <div class="modal-user-info">
+                <div class="modal-user-nama">${aman(u.nama)}</div>
+                <div class="modal-user-sub">${aman(sub)}</div>
+              </div>
+              <span class="badge" style="margin:0">Sudah punya</span>
+            </label>`;
+          }
+          const dicek = pilihanUserModal.has(idx) ? "checked" : "";
+          return `
+          <label class="modal-user-item">
+            <input type="checkbox" ${dicek} onchange="toggleUserModal(${idx})">
+            <div class="modal-user-info">
+              <div class="modal-user-nama">${aman(u.nama)}</div>
+              <div class="modal-user-sub">${aman(sub)}</div>
+            </div>
+          </label>`;
+        }).join("");
+      }
+      perbaruiInfoModal();
+    }
+
+    function simpanUserModal() {
+      if (!isAdmin() || !targetAccessModal || pilihanUserModal.size === 0) return;
+      pilihanUserModal.forEach(idx => {
+        if (data[idx] && !data[idx].aplikasi.includes(targetAccessModal)) {
+          data[idx].aplikasi.push(targetAccessModal);
+        }
+      });
+      simpanData();
+      tutupModalUserAccess();
+      tampilAplikasi();
+    }
+
+    cariUserModal.addEventListener("input", renderListUserModal);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && modalUserAccess.classList.contains("tampil")) {
+        tutupModalUserAccess();
+      }
+    });
+
+    // =====================================================
+    // ===== FRAMEWORK: ISO 27001:2022 & ISO 27701:2019 =====
+    // =====================================================
+    const ISO_LABEL = { "27001": "ISO 27001:2022", "27701": "ISO 27701:2019" };
+
+    const GRUP_27001 = [
+      { kode: "A.5", nama: "Organizational controls", list: [
+        "Policies for information security",
+        "Information security roles and responsibilities",
+        "Segregation of duties",
+        "Management responsibilities",
+        "Contact with authorities",
+        "Contact with special interest groups",
+        "Threat intelligence",
+        "Information security in project management",
+        "Inventory of information and other associated assets",
+        "Acceptable use of information and other associated assets",
+        "Return of assets",
+        "Classification of information",
+        "Labelling of information",
+        "Information transfer",
+        "Access control",
+        "Identity management",
+        "Authentication information",
+        "Access rights",
+        "Information security in supplier relationships",
+        "Addressing information security within supplier agreements",
+        "Managing information security in the ICT supply chain",
+        "Monitoring, review and change management of supplier services",
+        "Information security for use of cloud services",
+        "Information security incident management planning and preparation",
+        "Assessment and decision on information security events",
+        "Response to information security incidents",
+        "Learning from information security incidents",
+        "Collection of evidence",
+        "Information security during disruption",
+        "ICT readiness for business continuity",
+        "Legal, statutory, regulatory and contractual requirements",
+        "Intellectual property rights",
+        "Protection of records",
+        "Privacy and protection of PII",
+        "Independent review of information security",
+        "Compliance with policies, rules and standards for information security",
+        "Documented operating procedures"
+      ]},
+      { kode: "A.6", nama: "People controls", list: [
+        "Screening",
+        "Terms and conditions of employment",
+        "Information security awareness, education and training",
+        "Disciplinary process",
+        "Responsibilities after termination or change of employment",
+        "Confidentiality or non-disclosure agreements",
+        "Remote working",
+        "Information security event reporting"
+      ]},
+      { kode: "A.7", nama: "Physical controls", list: [
+        "Physical security perimeters",
+        "Physical entry",
+        "Securing offices, rooms and facilities",
+        "Physical security monitoring",
+        "Protecting against physical and environmental threats",
+        "Working in secure areas",
+        "Clear desk and clear screen",
+        "Equipment siting and protection",
+        "Security of assets off-premises",
+        "Storage media",
+        "Supporting utilities",
+        "Cabling security",
+        "Equipment maintenance",
+        "Secure disposal or re-use of equipment"
+      ]},
+      { kode: "A.8", nama: "Technological controls", list: [
+        "User endpoint devices",
+        "Privileged access rights",
+        "Information access restriction",
+        "Access to source code",
+        "Secure authentication",
+        "Capacity management",
+        "Protection against malware",
+        "Management of technical vulnerabilities",
+        "Configuration management",
+        "Information deletion",
+        "Data masking",
+        "Data leakage prevention",
+        "Information backup",
+        "Redundancy of information processing facilities",
+        "Logging",
+        "Monitoring activities",
+        "Clock synchronization",
+        "Use of privileged utility programs",
+        "Installation of software on operational systems",
+        "Networks security",
+        "Security of network services",
+        "Segregation of networks",
+        "Web filtering",
+        "Use of cryptography",
+        "Secure development life cycle",
+        "Application security requirements",
+        "Secure system architecture and engineering principles",
+        "Secure coding",
+        "Security testing in development and acceptance",
+        "Outsourced development",
+        "Separation of development, test and production environments",
+        "Change management",
+        "Test information",
+        "Protection of information systems during audit testing"
+      ]}
+    ];
+
+    const GRUP_27701 = [
+      { kode: "A.7.2", annex: "Annex A (PII Controller)", nama: "Conditions for collection and processing", list: [
+        "Identify and document purpose",
+        "Identify lawful basis",
+        "Determine when and how consent is to be obtained",
+        "Obtain and record consent",
+        "Privacy impact assessment",
+        "Contracts with PII processors",
+        "Joint PII controller",
+        "Records related to processing PII"
+      ]},
+      { kode: "A.7.3", annex: "Annex A (PII Controller)", nama: "Obligations to PII principals", list: [
+        "Determining and fulfilling obligations to PII principals",
+        "Determining information for PII principals",
+        "Providing information to PII principals",
+        "Providing mechanism to modify or withdraw consent",
+        "Providing mechanism to object to PII processing",
+        "Access, correction and/or erasure",
+        "PII controllers' obligations to inform third parties",
+        "Providing copy of PII processed",
+        "Handling requests",
+        "Automated decision making"
+      ]},
+      { kode: "A.7.4", annex: "Annex A (PII Controller)", nama: "Privacy by design and by default", list: [
+        "Limit collection",
+        "Limit processing",
+        "Accuracy and quality",
+        "PII minimization objectives",
+        "PII de-identification and deletion at the end of processing",
+        "Temporary files",
+        "Retention",
+        "Disposal",
+        "PII transmission controls"
+      ]},
+      { kode: "A.7.5", annex: "Annex A (PII Controller)", nama: "PII sharing, transfer, and disclosure", list: [
+        "Identify basis for PII transfer between jurisdictions",
+        "Countries and international organizations to which PII might be transferred",
+        "Records of transfer of PII",
+        "Records of PII disclosure to third parties"
+      ]},
+      { kode: "B.8.2", annex: "Annex B (PII Processor)", nama: "Conditions for collection and processing", list: [
+        "Customer agreement",
+        "Organization's purposes",
+        "Marketing and advertising use",
+        "Infringing instruction",
+        "Customer obligations",
+        "Records related to processing PII"
+      ]},
+      { kode: "B.8.3", annex: "Annex B (PII Processor)", nama: "Obligations to PII principals", list: [
+        "Obligations to PII principals"
+      ]},
+      { kode: "B.8.4", annex: "Annex B (PII Processor)", nama: "Privacy by design and by default", list: [
+        "Temporary files",
+        "Return, transfer or disposal of PII",
+        "PII transmission controls"
+      ]},
+      { kode: "B.8.5", annex: "Annex B (PII Processor)", nama: "PII sharing, transfer, and disclosure", list: [
+        "Basis for PII transfer between jurisdictions",
+        "Countries and international organizations to which PII might be transferred",
+        "Records of PII disclosure to third parties",
+        "Notification of PII disclosure requests",
+        "Legally binding PII disclosures",
+        "Disclosure of subcontractors used to process PII",
+        "Engagement of a subcontractor to process PII",
+        "Change of subcontractor to process PII"
+      ]}
+    ];
+
+    const TUMPANG_27701 = [
+      "A.5.1", "A.5.2", "A.5.12", "A.5.13", "A.5.14", "A.5.16", "A.5.18", "A.5.20",
+      "A.5.24", "A.5.26", "A.5.28", "A.5.31", "A.5.34", "A.5.35",
+      "A.6.3", "A.6.6",
+      "A.7.7", "A.7.10", "A.7.14",
+      "A.8.5", "A.8.10", "A.8.13", "A.8.15", "A.8.24", "A.8.25", "A.8.26", "A.8.27", "A.8.33"
+    ];
+
+    const SOA_BARIS = [];
+    const SOA_MAP = {};
+    GRUP_27001.forEach(g => g.list.forEach((c, i) => {
+      const no = g.kode + "." + (i + 1);
+      const r = {
+        id: "27001-" + no, no: no, annex: g.kode + " " + g.nama, ctrl: c,
+        iso: TUMPANG_27701.includes(no) ? ["27001", "27701"] : ["27001"]
+      };
+      SOA_BARIS.push(r); SOA_MAP[r.id] = r;
+    }));
+    GRUP_27701.forEach(g => g.list.forEach((c, i) => {
+      const no = g.kode + "." + (i + 1);
+      const r = {
+        id: "27701-" + no, no: no, annex: g.annex + " · " + g.kode + " " + g.nama, ctrl: c,
+        iso: ["27701"]
+      };
+      SOA_BARIS.push(r); SOA_MAP[r.id] = r;
+    }));
+
+    let fwPilih = ["27001"];
+    try {
+      const t = JSON.parse(localStorage.getItem("fw-pilihan"));
+      if (Array.isArray(t)) fwPilih = t.filter(x => ISO_LABEL[x]);
+    } catch (e) {}
+
+    const wadahSoa = document.getElementById("wadahSoa");
+    const cariSoa = document.getElementById("cariSoa");
+    const filterAppSoa = document.getElementById("filterAppSoa");
+    const fileSoa = document.getElementById("fileSoa");
+    let targetFileSoa = null;
+
+    function isoEfektif(r) {
+      const s = soa[r.id];
+      return (s && Array.isArray(s.iso)) ? s.iso : r.iso;
+    }
+
+    function barisFramework() {
+      return SOA_BARIS.filter(r => isoEfektif(r).some(x => fwPilih.includes(x)));
+    }
+
+    function daftarSoaTerfilter() {
+      const k = cariSoa.value.trim().toLowerCase();
+      const fa = filterAppSoa.value;
+      return barisFramework().filter(r => {
+        const s = soa[r.id] || {};
+        const app = s.app || "";
+        if (fa === "belum" && app) return false;
+        if (fa && fa !== "belum" && app !== fa) return false;
+        if (!k) return true;
+        const teks = [r.no, r.annex, r.ctrl, s.just || "", ...(s.files || []).map(f => f.nama)]
+          .join(" ").toLowerCase();
+        return teks.includes(k);
+      });
+    }
+
+    function pastikanSoa(id) {
+      if (!soa[id]) soa[id] = {};
+      return soa[id];
+    }
+
+    function formatUkuran(b) {
+      if (!b) return "0 KB";
+      if (b < 1024 * 1024) return Math.max(1, Math.round(b / 1024)) + " KB";
+      return (b / 1024 / 1024).toFixed(1) + " MB";
+    }
+
+    function ubahFramework() {
+      fwPilih = [];
+      ["27001", "27701"].forEach(k => {
+        if (document.getElementById("fw" + k).checked) fwPilih.push(k);
+      });
+      try { localStorage.setItem("fw-pilihan", JSON.stringify(fwPilih)); } catch (e) {}
+      tampilFramework();
+    }
+
+    function perbaruiRingkasanSoa() {
+      const list = barisFramework();
+      let ya = 0, tidak = 0, belum = 0, adaFile = 0;
+      list.forEach(r => {
+        const s = soa[r.id] || {};
+        if (s.app === "Applicable") ya++;
+        else if (s.app === "Not Applicable") tidak++;
+        else belum++;
+        if (s.files && s.files.length) adaFile++;
+      });
+      document.getElementById("statSoa").innerHTML = `
+        <div class="stat"><div class="ikon-stat">📋</div><div class="angka">${list.length}</div><div class="label">Total Kontrol</div></div>
+        <div class="stat"><div class="ikon-stat">✅</div><div class="angka">${ya}</div><div class="label">Applicable</div></div>
+        <div class="stat"><div class="ikon-stat">🚫</div><div class="angka">${tidak}</div><div class="label">Not Applicable</div></div>
+        <div class="stat"><div class="ikon-stat">⏳</div><div class="angka">${belum}</div><div class="label">Belum Ditentukan</div></div>
+        <div class="stat"><div class="ikon-stat">📎</div><div class="angka">${adaFile}</div><div class="label">Sudah Ada File Implementasi</div></div>`;
+    }
+
+    function htmlFilesSoa(id) {
+      const f = (soa[id] && soa[id].files) || [];
+      if (f.length === 0 && !isAdmin()) return `<span class="tanpa-app">-</span>`;
+      return f.map((x, j) => `
+        <div class="file-item" title="${aman(x.nama).replace(/"/g, "&quot;")} (${formatUkuran(x.ukuran)})">
+          <span>📄 ${aman(x.nama)}</span>
+          <button type="button" title="Hapus dari daftar" onclick="hapusFileSoa('${id}', ${j})">×</button>
+        </div>`).join("");
+    }
+
+    function htmlBarisSoa(r) {
+      const s = soa[r.id] || {};
+      const iso = isoEfektif(r);
+      const app = s.app || "";
+      const kelas = app === "Applicable" ? "app-ya" : app === "Not Applicable" ? "app-tidak" : "";
+      const dis = isAdmin() ? "" : "disabled";
+      return `
+      <tr>
+        <td class="soa-no">${aman(r.no)}</td>
+        <td class="soa-annex">${aman(r.annex)}</td>
+        <td class="soa-ctrl">${aman(r.ctrl)}</td>
+        <td>
+          <select class="soa-sel ${kelas}" ${dis} onchange="ubahAppSoa('${r.id}', this)">
+            <option value="" ${!app ? "selected" : ""}>Belum ditentukan</option>
+            <option value="Applicable" ${app === "Applicable" ? "selected" : ""}>Applicable</option>
+            <option value="Not Applicable" ${app === "Not Applicable" ? "selected" : ""}>Not Applicable</option>
+          </select>
+        </td>
+        <td><textarea class="soa-just" ${dis} placeholder="${isAdmin() ? "Tulis justification..." : "-"}" onchange="ubahJustSoa('${r.id}', this.value)">${aman(s.just || "")}</textarea></td>
+        <td>
+          ${["27001", "27701"].map(k => `
+            <label class="iso-cek"><input type="checkbox" ${dis} ${iso.includes(k) ? "checked" : ""} onchange="ubahIsoSoa('${r.id}', '${k}', this)"> ISO ${k}</label>`).join("")}
+        </td>
+        <td class="soa-file-sel">
+          <div id="files-${r.id}">${htmlFilesSoa(r.id)}</div>
+          <button type="button" class="btn-upload" onclick="pilihFileSoa('${r.id}')">📎 Upload</button>
+        </td>
+      </tr>`;
+    }
+
+    function tampilFramework() {
+      ["27001", "27701"].forEach(k => {
+        const cb = document.getElementById("fw" + k);
+        cb.checked = fwPilih.includes(k);
+        cb.closest(".fw-opsi").classList.toggle("aktif", cb.checked);
+      });
+      perbaruiRingkasanSoa();
+
+      if (fwPilih.length === 0) {
+        document.getElementById("infoSoa").textContent = "";
+        wadahSoa.innerHTML = `<div class="kosong">Centang minimal satu framework di atas untuk menampilkan tabel.</div>`;
+        return;
+      }
+
+      const hasil = daftarSoaTerfilter();
+      document.getElementById("infoSoa").textContent =
+        hasil.length + " dari " + barisFramework().length + " kontrol ditampilkan";
+
+      if (hasil.length === 0) {
+        wadahSoa.innerHTML = `<div class="kosong">Tidak ada kontrol yang cocok.</div>`;
+        return;
+      }
+
+      wadahSoa.innerHTML = `
+      <div class="tabel-wrap" id="tabelWrapSoa">
+        <table class="tabel-soa" id="tabelSoa">
+          <thead>
+            <tr>
+              <th>No Annex</th><th>Annex</th><th>Control</th><th>Applicability</th>
+              <th>Justification</th><th>ISO</th><th>Implemented Control</th>
+            </tr>
+          </thead>
+          <tbody>${hasil.map(htmlBarisSoa).join("")}</tbody>
+        </table>
+      </div>
+      <div class="tabel-kontrol" id="tabelKontrolSoa" style="display:none">
+        <button type="button" class="btn-geser" id="btnGeserKiriSoa" title="Geser ke kiri">◀</button>
+        <div class="tabel-scroll-atas" id="scrollAtasSoa">
+          <div class="tabel-scroll-isi" id="scrollAtasIsiSoa"></div>
+        </div>
+        <button type="button" class="btn-geser" id="btnGeserKananSoa" title="Geser ke kanan">▶</button>
+      </div>`;
+      aktifkanGeserSoa();
+    }
+
+    function ubahAppSoa(id, el) {
+      if (!isAdmin()) return;
+      pastikanSoa(id).app = el.value;
+      el.className = "soa-sel " + (el.value === "Applicable" ? "app-ya" : el.value === "Not Applicable" ? "app-tidak" : "");
+      simpanData();
+      perbaruiRingkasanSoa();
+    }
+
+    function ubahJustSoa(id, nilai) {
+      if (!isAdmin()) return;
+      pastikanSoa(id).just = nilai;
+      simpanData();
+    }
+
+    function ubahIsoSoa(id, k, el) {
+      if (!isAdmin()) return;
+      const r = SOA_MAP[id];
+      let iso = [...isoEfektif(r)];
+      if (el.checked) {
+        if (!iso.includes(k)) iso.push(k);
+      } else {
+        if (iso.length === 1 && iso[0] === k) {
+          el.checked = true;
+          alert("Minimal satu ISO harus dipilih untuk setiap kontrol.");
+          return;
+        }
+        iso = iso.filter(x => x !== k);
+      }
+      pastikanSoa(id).iso = iso;
+      simpanData();
+      perbaruiRingkasanSoa();
+    }
+
+    function pilihFileSoa(id) {
+      if (!isAdmin()) return;
+      targetFileSoa = id;
+      fileSoa.value = "";
+      fileSoa.click();
+    }
+
+    fileSoa.addEventListener("change", () => {
+      if (!isAdmin() || !targetFileSoa || !fileSoa.files.length) return;
+      const s = pastikanSoa(targetFileSoa);
+      if (!Array.isArray(s.files)) s.files = [];
+      Array.from(fileSoa.files).forEach(f => s.files.push({ nama: f.name, ukuran: f.size }));
+      simpanData();
+      const el = document.getElementById("files-" + targetFileSoa);
+      if (el) el.innerHTML = htmlFilesSoa(targetFileSoa);
+      perbaruiRingkasanSoa();
+    });
+
+    function hapusFileSoa(id, j) {
+      if (!isAdmin()) return;
+      const s = soa[id];
+      if (!s || !Array.isArray(s.files)) return;
+      s.files.splice(j, 1);
+      simpanData();
+      const el = document.getElementById("files-" + id);
+      if (el) el.innerHTML = htmlFilesSoa(id);
+      perbaruiRingkasanSoa();
+    }
+
+    document.getElementById("btnExportSoa").onclick = () => {
+      if (!cekLibrary()) return;
+      if (fwPilih.length === 0) { alert("Centang minimal satu framework dulu."); return; }
+      const list = daftarSoaTerfilter();
+      if (list.length === 0) { alert("Tidak ada data untuk di-export."); return; }
+      const header = ["No Annex", "Annex", "Control", "Applicability", "Justification", "ISO", "Implemented Control"];
+      const rows = list.map(r => {
+        const s = soa[r.id] || {};
+        return [
+          r.no, r.annex, r.ctrl, s.app || "", s.just || "",
+          isoEfektif(r).map(k => ISO_LABEL[k]).join(", "),
+          (s.files || []).map(f => f.nama).join(", ")
+        ];
+      });
+      const ws = XLSX.utils.aoa_to_sheet([header, ...rows]);
+      ws["!cols"] = [{ wch: 12 }, { wch: 46 }, { wch: 50 }, { wch: 16 }, { wch: 50 }, { wch: 32 }, { wch: 44 }];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "SoA");
+      XLSX.writeFile(wb, "soa-framework.xlsx");
+    };
+
+    cariSoa.addEventListener("input", tampilFramework);
+    filterAppSoa.addEventListener("change", tampilFramework);
+
+    // =====================================================
+    // ===== BACKUP: auto-save ke file JSON + manual =====
+    // =====================================================
+    const NAMA_FILE_DEFAULT = "backup-akses-user.json";
+    const didukung = typeof window.showSaveFilePicker === "function";
+
+    function dataBackup() {
+      return {
+        app: "Access User",
+        versi: 2,
+        disimpan: new Date().toISOString(),
+        user: data,
+        aplikasi: apps,
+        soa: soa
+      };
+    }
+
+    function dbBuka() {
+      return new Promise((res, rej) => {
+        const r = indexedDB.open("akses-backup", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("h");
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      });
+    }
+    async function simpanHandle(h) {
+      try {
+        const db = await dbBuka();
+        await new Promise((res, rej) => {
+          const tx = db.transaction("h", "readwrite");
+          tx.objectStore("h").put(h, "file");
+          tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+        });
+      } catch (e) {}
+    }
+    async function ambilHandle() {
+      try {
+        const db = await dbBuka();
+        return await new Promise((res, rej) => {
+          const r = db.transaction("h").objectStore("h").get("file");
+          r.onsuccess = () => res(r.result || null);
+          r.onerror = () => rej(r.error);
+        });
+      } catch (e) { return null; }
+    }
+    async function hapusHandle() {
+      try {
+        const db = await dbBuka();
+        await new Promise((res, rej) => {
+          const tx = db.transaction("h", "readwrite");
+          tx.objectStore("h").delete("file");
+          tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    function jadwalBackup() {
+      if (statusBackupNilai !== "aktif" || !fileHandle) return;
+      clearTimeout(timerBackup);
+      timerBackup = setTimeout(tulisBackup, 600);
+    }
+
+    async function tulisBackup() {
+      if (!fileHandle) return;
+      try {
+        const w = await fileHandle.createWritable();
+        await w.write(JSON.stringify(dataBackup(), null, 2));
+        await w.close();
+        waktuBackup = new Date();
+        statusBackupNilai = "aktif";
+      } catch (e) {
+        statusBackupNilai = "perlu-izin";
+      }
+      perbaruiStatusBackup();
+    }
+
+    function terapkanData(obj) {
+      data = rapikan(obj.user);
+      apps = Array.isArray(obj.aplikasi)
+        ? obj.aplikasi.filter(a => typeof a === "string" && a.trim()).map(a => a.trim())
+        : [];
+      if (obj.soa && typeof obj.soa === "object") soa = rapikanSoa(obj.soa);
+      pastikanApps();
+      simpanData();
+      bukaHalaman(halamanSekarang === "form" ? "user" : halamanSekarang);
+    }
+
+    async function selaraskan() {
+      try {
+        const f = await fileHandle.getFile();
+        const teks = (await f.text()).trim();
+        if (teks) {
+          const obj = JSON.parse(teks);
+          if (Array.isArray(obj.user)) {
+            const samaSoa = !obj.soa ||
+              JSON.stringify(rapikanSoa(obj.soa)) === JSON.stringify(rapikanSoa(soa));
+            const sama =
+              JSON.stringify(rapikan(obj.user)) === JSON.stringify(data) &&
+              JSON.stringify(obj.aplikasi || []) === JSON.stringify(apps) &&
+              samaSoa;
+            const adaIsiSoa = obj.soa && Object.keys(rapikanSoa(obj.soa)).length > 0;
+            if (!sama && (obj.user.length > 0 || (obj.aplikasi || []).length > 0 || adaIsiSoa)) {
+              const muat = confirm(
+                "File backup berisi data yang berbeda dari data di browser ini.\n\n" +
+                "File backup: " + obj.user.length + " user\n" +
+                "Browser ini: " + data.length + " user\n\n" +
+                "OK = muat data dari file backup\n" +
+                "Cancel = pakai data di browser ini (file backup akan ditimpa)"
+              );
+              if (muat) { terapkanData(obj); waktuBackup = new Date(); statusBackupNilai = "aktif"; perbaruiStatusBackup(); return; }
+            }
+          }
+        }
+      } catch (e) {}
+      await tulisBackup();
+    }
+
+    async function pilihFile() {
+      if (!isAdmin()) return;
+      try {
+        const h = await window.showSaveFilePicker({
+          suggestedName: NAMA_FILE_DEFAULT,
+          types: [{ description: "File JSON", accept: { "application/json": [".json"] } }]
+        });
+        fileHandle = h;
+        await simpanHandle(h);
+        statusBackupNilai = "aktif";
+        await tulisBackup();
+      } catch (e) {}
+      perbaruiStatusBackup();
+    }
+
+    async function sambungUlang() {
+      if (!isAdmin()) return;
+      if (!fileHandle) { pilihFile(); return; }
+      try {
+        const izin = await fileHandle.requestPermission({ mode: "readwrite" });
+        if (izin === "granted") {
+          statusBackupNilai = "aktif";
+          await selaraskan();
+        }
+      } catch (e) {}
+      perbaruiStatusBackup();
+    }
+
+    async function matikanBackup() {
+      if (!isAdmin()) return;
+      if (!confirm("Matikan auto-backup? File yang sudah ada tidak dihapus.")) return;
+      fileHandle = null;
+      statusBackupNilai = "mati";
+      waktuBackup = null;
+      await hapusHandle();
+      perbaruiStatusBackup();
+    }
+
+    function backupManual() {
+      if (!isAdmin()) return;
+      const blob = new Blob([JSON.stringify(dataBackup(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "backup-akses-user-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById("fileRestore").addEventListener("change", ev => {
+      if (!isAdmin()) return;
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const obj = JSON.parse(e.target.result);
+          if (!obj || !Array.isArray(obj.user)) throw new Error("format");
+          const jmlApp = Array.isArray(obj.aplikasi) ? obj.aplikasi.length : 0;
+          const jmlSoa = obj.soa ? Object.keys(rapikanSoa(obj.soa)).length : 0;
+          if (!confirm(
+            "Restore akan MENGGANTI semua data saat ini dengan isi file:\n\n" +
+            "• " + obj.user.length + " user\n• " + jmlApp + " access\n" +
+            (obj.soa ? "• " + jmlSoa + " kontrol Framework yang sudah diisi\n" : "") +
+            "\nLanjutkan?"
+          )) return;
+          terapkanData(obj);
+          alert("Restore berhasil.");
+        } catch (err) {
+          alert("File tidak valid. Pilih file JSON hasil backup dari aplikasi ini.");
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = "";
+    });
+
+    function perbaruiStatusBackup() {
+      const st = statusBackupNilai;
+      const nama = fileHandle ? aman(fileHandle.name) : "";
+      const jam = waktuBackup ? waktuBackup.toLocaleTimeString("id-ID") : "-";
+
+      const sb = document.getElementById("statusSidebar");
+      if (st === "aktif") sb.innerHTML = `<span class="titik hijau"></span>Auto-backup aktif<br>Terakhir: ${jam}`;
+      else if (st === "perlu-izin") sb.innerHTML = `<span class="titik kuning"></span>Auto-backup perlu diaktifkan`;
+      else if (st === "tidak-didukung") sb.innerHTML = `<span class="titik"></span>Auto-backup tidak didukung browser ini`;
+      else sb.innerHTML = `<span class="titik"></span>Auto-backup belum aktif<br>Data tersimpan di browser`;
+
+      document.getElementById("banner").classList.toggle("tampil", st === "perlu-izin" && isAdmin());
+
+      const box = document.getElementById("statusBackup");
+      const aksi = document.getElementById("aksiBackup");
+      if (st === "aktif") {
+        box.innerHTML = `<div class="status-box"><span class="titik hijau" style="margin-top:6px"></span><div><b>Aktif</b>: perubahan otomatis disimpan ke <b>${nama}</b><small>Terakhir disimpan: ${jam}</small></div></div>`;
+        aksi.innerHTML = `
+          <button class="btn-excel" onclick="pilihFile()">Ganti lokasi file</button>
+          <button class="btn-bahaya" onclick="matikanBackup()">Matikan</button>`;
+      } else if (st === "perlu-izin") {
+        box.innerHTML = `<div class="status-box"><span class="titik kuning" style="margin-top:6px"></span><div><b>Perlu diaktifkan kembali</b>: file <b>${nama}</b> sudah dipilih, tapi Chrome meminta izin lagi setelah browser dibuka.</div></div>`;
+        aksi.innerHTML = `
+          <button class="btn-utama" onclick="sambungUlang()">Aktifkan auto-backup</button>
+          <button class="btn-excel" onclick="pilihFile()">Pilih file lain</button>
+          <button class="btn-bahaya" onclick="matikanBackup()">Matikan</button>`;
+      } else if (st === "tidak-didukung") {
+        box.innerHTML = `<div class="status-box"><span class="titik" style="margin-top:6px"></span><div><b>Tidak didukung</b>: browser ini tidak bisa auto-save ke file. Gunakan Chrome atau Edge, atau pakai Backup manual di bawah.</div></div>`;
+        aksi.innerHTML = "";
+      } else {
+        box.innerHTML = `<div class="status-box"><span class="titik" style="margin-top:6px"></span><div><b>Belum aktif</b>: pilih lokasi file sekali saja, setelah itu setiap perubahan disimpan otomatis ke file tersebut.</div></div>`;
+        aksi.innerHTML = `<button class="btn-utama" onclick="pilihFile()">Pilih lokasi file &amp; aktifkan</button>`;
+      }
+    }
+
+    async function mulaiBackup() {
+      if (!didukung) {
+        statusBackupNilai = "tidak-didukung";
+        perbaruiStatusBackup();
+        return;
+      }
+      const h = await ambilHandle();
+      if (h) {
+        fileHandle = h;
+        try {
+          const izin = await h.queryPermission({ mode: "readwrite" });
+          if (izin === "granted") {
+            statusBackupNilai = "aktif";
+            await selaraskan();
+          } else {
+            statusBackupNilai = "perlu-izin";
+          }
+        } catch (e) {
+          statusBackupNilai = "perlu-izin";
+        }
+      }
+      perbaruiStatusBackup();
+    }
+
+    // Cek sesi login saat halaman dibuka
+    try {
+      const s = sessionStorage.getItem("sesi-login");
+      if (s) sesiLogin = JSON.parse(s);
+    } catch (e) {}
+    terapkanSesi();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2404 @@
+{
+  "app": "Access User",
+  "versi": 2,
+  "disimpan": "2026-12-02T07:29:14.398Z",
+  "user": [
+    {
+      "nama": "Dicky Maturama",
+      "nik": "19020005",
+      "email": "dicky.maturama@kjsindonesia.com",
+      "divisi": "KJS",
+      "role": "Direktur KJS",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Erwin Fransiscus",
+      "nik": "19070012",
+      "email": "erwin.fransiscus@pcsindonesia.co.id",
+      "divisi": "Business",
+      "role": "CBO",
+      "telepon": "",
+      "atasan": "Daniel T Pesireron",
+      "aplikasi": []
+    },
+    {
+      "nama": "Imam Khodori",
+      "nik": "20110028",
+      "email": "imamkhodori631@gmail.com",
+      "divisi": "GSL",
+      "role": "Office Boy",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Suganda",
+      "nik": "21030033",
+      "email": "ganda7727@gmail.com",
+      "divisi": "GSL",
+      "role": "Driver",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Vanesha Asyariza",
+      "nik": "21040036",
+      "email": "vanesha.asyariza@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Manager PSD",
+      "telepon": "",
+      "atasan": "Nauval Adiyasa",
+      "aplikasi": []
+    },
+    {
+      "nama": "Tata Bayu Amarta",
+      "nik": "21060040",
+      "email": "tata.amarta@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Product Owner",
+      "telepon": "",
+      "atasan": "Vanesha Asyariza",
+      "aplikasi": []
+    },
+    {
+      "nama": "Arye Rizqy Dzulhijsnain",
+      "nik": "21100048",
+      "email": "arye.dzulhijnain@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Head of Operation",
+      "telepon": "",
+      "atasan": "Muhamad Andi Rafdi",
+      "aplikasi": []
+    },
+    {
+      "nama": "Andreas Rivaldo",
+      "nik": "21110050",
+      "email": "andreas.rivaldo@pcsindonesia.co.id",
+      "divisi": "KJS",
+      "role": "Manager KJS",
+      "telepon": "",
+      "atasan": "Dicky Maturama",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ayu Nuraini Putri",
+      "nik": "22010053",
+      "email": "aputri@kjsindonesia.com",
+      "divisi": "KJS",
+      "role": "Account Executive",
+      "telepon": "",
+      "atasan": "Dicky Maturama",
+      "aplikasi": []
+    },
+    {
+      "nama": "Jefri Andrian",
+      "nik": "22020056",
+      "email": "jefri.andrian@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Senior Lead Data & AI/ML",
+      "telepon": "",
+      "atasan": "Nauval Adiyasa",
+      "aplikasi": []
+    },
+    {
+      "nama": "M Arif Yudhistira",
+      "nik": "22030057",
+      "email": "m.yudhistira@pcsindonesia.co.id",
+      "divisi": "Business",
+      "role": "Manager Business",
+      "telepon": "",
+      "atasan": "Erwin Fransiscus",
+      "aplikasi": []
+    },
+    {
+      "nama": "Omar Saladdin",
+      "nik": "22060066",
+      "email": "omar.saladdin@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Branch Manager",
+      "telepon": "",
+      "atasan": "Arye Rizqy Dzulhijsnain",
+      "aplikasi": []
+    },
+    {
+      "nama": "Alfonso Gemaliel",
+      "nik": "22080075",
+      "email": "alfonso.gemaliel@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Assistant Manager IT Infra",
+      "telepon": "",
+      "atasan": "Nauval Adiyasa",
+      "aplikasi": []
+    },
+    {
+      "nama": "Nauval Adiyasa",
+      "nik": "22080077",
+      "email": "nauval.adiyasa@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Head of IT",
+      "telepon": "",
+      "atasan": "Daniel T Pesireron",
+      "aplikasi": []
+    },
+    {
+      "nama": "Dimas Aryo Kunto Wibisono",
+      "nik": "22090078",
+      "email": "dimas.wibisono@pcsindonesia.co.id",
+      "divisi": "HR",
+      "role": "Head of Corporate Human Capital",
+      "telepon": "",
+      "atasan": "Daniel T Pesireron",
+      "aplikasi": []
+    },
+    {
+      "nama": "Bondan Ramadhan",
+      "nik": "22090079",
+      "email": "bondan.ramadhan@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Reseller",
+      "telepon": "",
+      "atasan": "Hatta Yoga Wardhana",
+      "aplikasi": []
+    },
+    {
+      "nama": "Mega Yunita",
+      "nik": "22100080",
+      "email": "mega.yunita@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Lead Customer Service",
+      "telepon": "",
+      "atasan": "Refita Putri",
+      "aplikasi": []
+    },
+    {
+      "nama": "Eka Sylvia Pangastuti",
+      "nik": "22100081",
+      "email": "eka.pangastuti@pcsindonesia.co.id",
+      "divisi": "FAT",
+      "role": "Senior Staff Accounting",
+      "telepon": "",
+      "atasan": "Ana Riswati",
+      "aplikasi": []
+    },
+    {
+      "nama": "Achya Syahputra",
+      "nik": "22100086",
+      "email": "achya.syahputra@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Senior DevOps Developer",
+      "telepon": "",
+      "atasan": "Alfonso Gemaliel",
+      "aplikasi": []
+    },
+    {
+      "nama": "Aditya Warman",
+      "nik": "22110088",
+      "email": "aditya.warman@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Manager IT RnD",
+      "telepon": "",
+      "atasan": "Nauval Adiyasa",
+      "aplikasi": []
+    },
+    {
+      "nama": "Anggi Afriadi",
+      "nik": "22110089",
+      "email": "anggi.afriadi@kjsindonesia.com",
+      "divisi": "KJS",
+      "role": "Project Manager",
+      "telepon": "",
+      "atasan": "Dicky Maturama",
+      "aplikasi": []
+    },
+    {
+      "nama": "Pramelya Kharisma",
+      "nik": "23020097",
+      "email": "pramelya.kharisma@pcsindonesia.co.id",
+      "divisi": "GSL",
+      "role": "Supervisor Procurement & Inventory",
+      "telepon": "",
+      "atasan": "Imal Rahman",
+      "aplikasi": []
+    },
+    {
+      "nama": "Novita Sarinami Pasaribu",
+      "nik": "23030098",
+      "email": "novita.pasaribu@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff QC and Reconsile",
+      "telepon": "",
+      "atasan": "Arye Rizqy Dzulhijsnain",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ivan Jordy Setiawan",
+      "nik": "23030099",
+      "email": "ivan.setiawan@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Lead Implementation",
+      "telepon": "",
+      "atasan": "Arye Rizqy Dzulhijsnain",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ghifar Maulana Akbar",
+      "nik": "23040103",
+      "email": "ghifar.akbar@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Senior Staff Developer",
+      "telepon": "",
+      "atasan": "Adhi Ardiansyah",
+      "aplikasi": []
+    },
+    {
+      "nama": "Daniel T Pesireron",
+      "nik": "23050109",
+      "email": "daniel.pesireron@pcsindonesia.co.id",
+      "divisi": "Management",
+      "role": "Chief Executive Officer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Alfarizi",
+      "nik": "23050111",
+      "email": "alfarizi.a@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Developer",
+      "telepon": "",
+      "atasan": "Adhi Ardiansyah",
+      "aplikasi": []
+    },
+    {
+      "nama": "Azizah Khalishah",
+      "nik": "23050112",
+      "email": "azizah.khalishah@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff QC and Reconsile",
+      "telepon": "",
+      "atasan": "Arye Rizqy Dzulhijsnain",
+      "aplikasi": []
+    },
+    {
+      "nama": "Honakan",
+      "nik": "23050114",
+      "email": "honakan.h@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Product Owner",
+      "telepon": "",
+      "atasan": "Vanesha Asyariza",
+      "aplikasi": []
+    },
+    {
+      "nama": "Rachmad Kurniawan",
+      "nik": "23060120",
+      "email": "rachmad.kurniawan@pcsindonesia.co.id",
+      "divisi": "Business",
+      "role": "Manager Operational",
+      "telepon": "",
+      "atasan": "Erwin Fransiscus",
+      "aplikasi": []
+    },
+    {
+      "nama": "Kasriasih",
+      "nik": "23060123",
+      "email": "kasriasih@pcsindonesia.co.id",
+      "divisi": "HR",
+      "role": "Manager HRBP",
+      "telepon": "",
+      "atasan": "Dimas Aryo Kunto Wibisono",
+      "aplikasi": []
+    },
+    {
+      "nama": "Muhamad Rizky Ramadhan",
+      "nik": "23060124",
+      "email": "rizky.ramadhan@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Jakarta",
+      "telepon": "",
+      "atasan": "Arye Rizqy Dzulhijsnain",
+      "aplikasi": []
+    },
+    {
+      "nama": "Abit Budin",
+      "nik": "23070129",
+      "email": "abit.budin@pcsindonesia.co.id",
+      "divisi": "GSL",
+      "role": "Staff Repair",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Adhi Ardiansyah",
+      "nik": "23080130",
+      "email": "adhi.ardiansyah@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Senior Staff Developer",
+      "telepon": "",
+      "atasan": "Aditya Warman",
+      "aplikasi": []
+    },
+    {
+      "nama": "Susmaili Bungsu",
+      "nik": "23080134",
+      "email": "susmaili.bungsu@pcsindonesia.co.id",
+      "divisi": "POSe Peduli",
+      "role": "Manager POSe Peduli",
+      "telepon": "",
+      "atasan": "Daniel T Pesireron",
+      "aplikasi": []
+    },
+    {
+      "nama": "Annia Yosepha",
+      "nik": "23090138",
+      "email": "annia.yosepha@pcsindonesia.co.id",
+      "divisi": "Business",
+      "role": "Senior Staff Finance & Admin",
+      "telepon": "",
+      "atasan": "Rachmad Kurniawan",
+      "aplikasi": []
+    },
+    {
+      "nama": "Eric Secada Purba",
+      "nik": "23100142",
+      "email": "eric.purba@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Quality Assurance",
+      "telepon": "",
+      "atasan": "Yeni Herawati",
+      "aplikasi": []
+    },
+    {
+      "nama": "Dakrip",
+      "nik": "23100145",
+      "email": "winadakrip@gmail.com",
+      "divisi": "GSL",
+      "role": "Facility Support",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Atied Danutriyadi",
+      "nik": "23100146",
+      "email": "atieddanutriyadi1989@gmail.com",
+      "divisi": "GSL",
+      "role": "Security",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Imal Rahman",
+      "nik": "23100147",
+      "email": "imal.rahman@pcsindonesia.co.id",
+      "divisi": "GSL",
+      "role": "Head GSL",
+      "telepon": "",
+      "atasan": "Daniel T Pesireron",
+      "aplikasi": []
+    },
+    {
+      "nama": "Jungjunan Fauzan",
+      "nik": "23100151",
+      "email": "jungjunan.fauzan@pcsindonesia.co.id",
+      "divisi": "GSL",
+      "role": "Staff Warehouse & Delivery",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Heni Widiastuti",
+      "nik": "23110155",
+      "email": "heni.widiastuti@pcsindonesia.co.id",
+      "divisi": "KJS",
+      "role": "Staff Finance & Accounting",
+      "telepon": "",
+      "atasan": "Dicky Maturama",
+      "aplikasi": []
+    },
+    {
+      "nama": "Hanif Murtadha Tsaniputra",
+      "nik": "23120183",
+      "email": "hanif.tsaniputra@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Assistant Manager Developer",
+      "telepon": "",
+      "atasan": "Aditya Warman",
+      "aplikasi": []
+    },
+    {
+      "nama": "Muhamad Haekal Ainun Rafi",
+      "nik": "24020186",
+      "email": "muhamad.rafi@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Quality Assurance",
+      "telepon": "",
+      "atasan": "Yeni Herawati",
+      "aplikasi": []
+    },
+    {
+      "nama": "Syaiful Adala",
+      "nik": "24030192",
+      "email": "syaiful.adala@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Developer",
+      "telepon": "",
+      "atasan": "Hanif Murtadha Tsaniputra",
+      "aplikasi": []
+    },
+    {
+      "nama": "Faradina Marlizar",
+      "nik": "24030195",
+      "email": "faradina.marlizar@pcsindonesia.co.id",
+      "divisi": "FAT",
+      "role": "Senior Staff Finance",
+      "telepon": "",
+      "atasan": "Ana Riswati",
+      "aplikasi": []
+    },
+    {
+      "nama": "Fariz Fahmi Faturachmad",
+      "nik": "24030196",
+      "email": "fariz.faturachmad@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff DevOps Developer",
+      "telepon": "",
+      "atasan": "Alfonso Gemaliel",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ardi Dwi Irawan",
+      "nik": "24040200",
+      "email": "ardi.irawan@kjsindonesia.com",
+      "divisi": "KJS",
+      "role": "Manager Network Performance Optimization",
+      "telepon": "",
+      "atasan": "Dicky Maturama",
+      "aplikasi": []
+    },
+    {
+      "nama": "Tioya Nurdiansyah",
+      "nik": "24040201",
+      "email": "tioya.nurdiansyah@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff DevOps Developer",
+      "telepon": "",
+      "atasan": "Alfonso Gemaliel",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ade Fulki Hadian",
+      "nik": "24040202",
+      "email": "ade.hadian@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Senior Staff Developer",
+      "telepon": "",
+      "atasan": "Adhi Ardiansyah",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ainun Lina Huda Nur Syahadhah",
+      "nik": "24040204",
+      "email": "ainun.syahadhah@kjsindonesia.com",
+      "divisi": "KJS",
+      "role": "Staff Admin Support",
+      "telepon": "",
+      "atasan": "Dicky Maturama",
+      "aplikasi": []
+    },
+    {
+      "nama": "Indra Susilo",
+      "nik": "24050205",
+      "email": "indra.susilo@pcsindonesia.co.id",
+      "divisi": "Business",
+      "role": "Lead Sales",
+      "telepon": "",
+      "atasan": "Erwin Fransiscus",
+      "aplikasi": []
+    },
+    {
+      "nama": "Yeni Herawati",
+      "nik": "24050206",
+      "email": "yeni.herawati@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Senior Staff Quality Assurance",
+      "telepon": "",
+      "atasan": "Vanesha Asyariza",
+      "aplikasi": []
+    },
+    {
+      "nama": "Kelvin Prayitno",
+      "nik": "24050213",
+      "email": "kelvin.prayitno@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Senior Staff Developer",
+      "telepon": "",
+      "atasan": "Adhi Ardiansyah",
+      "aplikasi": []
+    },
+    {
+      "nama": "Clara Putri Andini Sukran",
+      "nik": "24050214",
+      "email": "clara.sukran@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Developer",
+      "telepon": "",
+      "atasan": "Hanif Murtadha Tsaniputra",
+      "aplikasi": []
+    },
+    {
+      "nama": "Reza Bagus Pratama",
+      "nik": "24050216",
+      "email": "reza.pratama@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Developer",
+      "telepon": "",
+      "atasan": "Adhi Ardiansyah",
+      "aplikasi": []
+    },
+    {
+      "nama": "Fajar Gunawan",
+      "nik": "24060223",
+      "email": "fajar.gunawan@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Jakarta",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Setiawan",
+      "nik": "24060226",
+      "email": "setiawan@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader SBO Jawa Timur",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Toya Muthia Septinabilla",
+      "nik": "24060235",
+      "email": "toya.septinabila@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Riau-Sumbar",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Jujun Junaedi",
+      "nik": "24060242",
+      "email": "jujun.junaedi@kjsindonesia.com",
+      "divisi": "KJS",
+      "role": "Staff RF Engineer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Muhammad Ichsan Fahrezi",
+      "nik": "24070266",
+      "email": "muhammad.fahrezi@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Jawa Barat",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Abdul Aziz Alim",
+      "nik": "24070267",
+      "email": "abdul.alim@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Jawa Barat",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Renata Adesti",
+      "nik": "24070271",
+      "email": "renata.adesti@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Supervisor Maintenance",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Danar Prabowo Wihandoko",
+      "nik": "24070274",
+      "email": "danar.wihandoko@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Admin Area Jakarta",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Muhammad Rizqie Maldini",
+      "nik": "24070279",
+      "email": "muhammad.maldini@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Bali",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Meriatul Qibtiyah",
+      "nik": "24070283",
+      "email": "meriatul.qibtiyah@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Admin Area DIY/Jateng",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Muhamad Andi Rafdi",
+      "nik": "24080284",
+      "email": "muhamad.rafdi@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Chief Marketing & Sales Office",
+      "telepon": "",
+      "atasan": "Daniel T Pesireron",
+      "aplikasi": []
+    },
+    {
+      "nama": "Iya Sukria",
+      "nik": "24080285",
+      "email": "nnia9927@gmail.com",
+      "divisi": "GSL",
+      "role": "Office Boy",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Saut Harapan Lumban Toruan",
+      "nik": "24080286",
+      "email": "saut.lumbantoruan@pcsindonesia.co.id",
+      "divisi": "Legal",
+      "role": "Staff Legal",
+      "telepon": "",
+      "atasan": "Daniel T Pesireron",
+      "aplikasi": []
+    },
+    {
+      "nama": "Lefridayana Ashendra Putra",
+      "nik": "24080287",
+      "email": "lefridayana.putra@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Jawa Barat",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Pontiano Ryan Pamungkas",
+      "nik": "24080288",
+      "email": "pontiano.pamungkas@kjsindonesia.com",
+      "divisi": "KJS",
+      "role": "Staff Admin Support",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Muhammad Farhansyah Aslam Fauzie",
+      "nik": "24110300",
+      "email": "muhammad.fauzie@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Quality Assurance",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Chairul Sardi Putra",
+      "nik": "25010305",
+      "email": "chairul.putra@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff GRC",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Irwandi",
+      "nik": "25010306",
+      "email": "irwandi@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Quality Assurance",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ayu Apriliani",
+      "nik": "25010314",
+      "email": "ayu.apriliani@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Admin Area Bali",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Tjeh Alam Badista",
+      "nik": "25020318",
+      "email": "tjeh.badista@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Developer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Dewi Miladiyah",
+      "nik": "25020319",
+      "email": "dewi.miladiyah@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Quality Assurance",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Muthia Rizkitri Aulia",
+      "nik": "25020320",
+      "email": "muthia.aulia@pcsindonesia.co.id",
+      "divisi": "Business",
+      "role": "Staff Customer Service",
+      "telepon": "",
+      "atasan": "Farida Nabila",
+      "aplikasi": []
+    },
+    {
+      "nama": "Germianto Butar Butar",
+      "nik": "25030324",
+      "email": "germianto.butar@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff IT Product Operation",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Kurnia Hendradi",
+      "nik": "25030327",
+      "email": "kurnia.hendradi@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Reseller",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Rizky Arifandy",
+      "nik": "25040329",
+      "email": "rizky.arifandy@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Implementation",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Reza Fachriansyah",
+      "nik": "25040333",
+      "email": "reza.fachriansyah@pcsindonesia.co.id",
+      "divisi": "Business",
+      "role": "Staff Documentation",
+      "telepon": "",
+      "atasan": "Erwin Fransiscus",
+      "aplikasi": []
+    },
+    {
+      "nama": "Hardadi Fajar Nurhendro",
+      "nik": "25050341",
+      "email": "hardadi.nurhendro@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Sumbagsel",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Andika",
+      "nik": "25050343",
+      "email": "andika.andika@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Sulampapua",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Moh Faiz Fanani",
+      "nik": "25050345",
+      "email": "moh.fanani@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Senior Staff Developer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Muhammad Fazri",
+      "nik": "25050349",
+      "email": "muhammad.fazri@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Jakarta",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Fachris Yovi Mahendra",
+      "nik": "25050350",
+      "email": "fachris.mahendra@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Developer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ana Riswati",
+      "nik": "25050354",
+      "email": "ana.riswati@pcsindonesia.co.id",
+      "divisi": "FAT",
+      "role": "Manager FAT",
+      "telepon": "",
+      "atasan": "Daniel T Pesireron",
+      "aplikasi": []
+    },
+    {
+      "nama": "Rizka Herza Putri",
+      "nik": "25060356",
+      "email": "rizka.putri@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Admin Area Riau-Sumbar",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ricky Mahendra",
+      "nik": "25070363",
+      "email": "ricky.mahendra@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area DIY/Jateng",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Dimas Prasetyo",
+      "nik": "25070365",
+      "email": "dimas.prasetyo@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Sumbagut",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ahmad Farhan",
+      "nik": "25070366",
+      "email": "ahmad.farhan@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff SMO",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Sindi Nurkhairunisa",
+      "nik": "25070369",
+      "email": "sindi.nurkhairunisa@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Event Partnership",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Wardi Fadillah",
+      "nik": "25070372",
+      "email": "wardi.fadillah@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Developer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ahmad Syauqy Hilmi Amany",
+      "nik": "25080373",
+      "email": "ahmad.amany@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Quality Assurance",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "M Afrino Akbar",
+      "nik": "25080378",
+      "email": "khadafireno@gmail.com",
+      "divisi": "GSL",
+      "role": "Driver",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Septie Miranda Ayuri",
+      "nik": "25090390",
+      "email": "septie.ayuri@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Customer Excellent",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Sigit Novianto",
+      "nik": "25100398",
+      "email": "sigit.novianto@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area DIY/Jateng",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Farida Nabila",
+      "nik": "25110400",
+      "email": "farida.nabila@pcsindonesia.co.id",
+      "divisi": "Business",
+      "role": "Manager Business",
+      "telepon": "",
+      "atasan": "Erwin Fransiscus",
+      "aplikasi": []
+    },
+    {
+      "nama": "Angga Afriansyah",
+      "nik": "25110402",
+      "email": "angga.afriansyah@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Sumatera (Sumbagsel)",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Arif Novri Rahmad",
+      "nik": "26010406",
+      "email": "arif.rahmad@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader RO Bali",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Candra",
+      "nik": "26020410",
+      "email": "candra@kjsindonesia.com",
+      "divisi": "KJS",
+      "role": "Staff Admin Support",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Rizky Andika Pratama",
+      "nik": "26020411",
+      "email": "rizkyandikapratama67@gmail.com",
+      "divisi": "GSL",
+      "role": "Staff Driver",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Refanda Faiz Ananta",
+      "nik": "26030410",
+      "email": "refanda.ananta@pcsindonesia.co.id",
+      "divisi": "Business",
+      "role": "Staff Digital Marketing Specialist",
+      "telepon": "",
+      "atasan": "Erwin Fransiscus",
+      "aplikasi": []
+    },
+    {
+      "nama": "Rapid Hadi Sobari",
+      "nik": "26040411",
+      "email": "rapid.sobari@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Customer Service",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Muhamad Sarip",
+      "nik": "26040413",
+      "email": "muhamad.sarip@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Branch Manager Jakarta",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Muhammad Ridho Heranof",
+      "nik": "26050415",
+      "email": "muhammad.heranof@pcsindonesia.co.id",
+      "divisi": "IT",
+      "role": "Staff Data Engineer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Muhamad Dadan",
+      "nik": "26050421",
+      "email": "none@pose.co.id",
+      "divisi": "GSL",
+      "role": "Office Boy",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Santonius Halomoan Situmorang",
+      "nik": "26060418",
+      "email": "santonius.situmorang@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Customer Excellent",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Amanta Berliantino",
+      "nik": "26060420",
+      "email": "amanta.berliantino@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Customer Service",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Indra Aris Kurniawan",
+      "nik": "26060422",
+      "email": "indra.kurniawan@pcsindonesia.co.id",
+      "divisi": "Business",
+      "role": "Business Development Manager",
+      "telepon": "",
+      "atasan": "Daniel T Pesireron",
+      "aplikasi": []
+    },
+    {
+      "nama": "Desi Yanti Oktavia Pasaribu",
+      "nik": "26070423",
+      "email": "desi.pasaribu@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Admin & QC Sales",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Fadli S Tabanal",
+      "nik": "26080425",
+      "email": "fadli.tabanal@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Branch Manager Sulampapua",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Puji Lestari",
+      "nik": "26080426",
+      "email": "puji.lestari@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Customer Service",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "SendySafitri Paulina",
+      "nik": "26080427",
+      "email": "sendysafitri.paulina@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Customer Excellent",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Refita Putri",
+      "nik": "26080428",
+      "email": "refita.putri@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Customer Experience Manager",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Erika Maylani Pramesti",
+      "nik": "26080429",
+      "email": "erika.pramesti@pcsindonesia.co.id",
+      "divisi": "HR",
+      "role": "Supervisor HR",
+      "telepon": "",
+      "atasan": "Dimas Aryo Kunto Wibisono",
+      "aplikasi": []
+    },
+    {
+      "nama": "M Ridwan Nugraha",
+      "nik": "26080430",
+      "email": "m.nugraha@pcsindonesia.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Branch Manager Jabar",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Meirinka Prima Mutiara",
+      "nik": "26080431",
+      "email": "meirinka.mutiara@pcsindonesia.co.id",
+      "divisi": "HR",
+      "role": "Recruitment Staff",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Puspita Nursiti Kumala",
+      "nik": "26080432",
+      "email": "puspita.kumala@pcsindonesia.co.id",
+      "divisi": "FAT",
+      "role": "Admin Finance",
+      "telepon": "",
+      "atasan": "Ana Riswati",
+      "aplikasi": []
+    },
+    {
+      "nama": "Bayu Agung Pratama",
+      "nik": "26080433",
+      "email": "bayu.pratama@pcsindonesia.co.id",
+      "divisi": "GSL",
+      "role": "Staff Warehouse Helper",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Shara Tiara Dewi",
+      "nik": "26080434",
+      "email": "shara.dewi@pose.co.id",
+      "divisi": "IT",
+      "role": "Staff Quality Assurance",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ahmad Syarifullah",
+      "nik": "26080435",
+      "email": "ahmad.syarifullah@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Kalimantan",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Rizky Hidayat Haryanto",
+      "nik": "26090436",
+      "email": "rizky.haryanto@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Admin Jakarta",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Irham Musa",
+      "nik": "26090437",
+      "email": "irham.musa@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Admin Sulampapua",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Shofaa Faadhila",
+      "nik": "26090438",
+      "email": "shofaa.faadhila@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Admin Kalimantan",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Dessy Kusumaningrum",
+      "nik": "26090439",
+      "email": "dessy.kusumaningrum@pose.co.id",
+      "divisi": "IT",
+      "role": "Staff Quality Assurance",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Muhammad Rivai Nasution",
+      "nik": "26090440",
+      "email": "muhammad.nasution@kjsindonesia.com",
+      "divisi": "KJS",
+      "role": "Project Coordinator",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Catur Yuda Satmoko",
+      "nik": "26090441",
+      "email": "catur.satmoko@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Liaison Officer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Nalendro Agung Wicaksono",
+      "nik": "26090442",
+      "email": "nalendro.wicaksono@pose.co.id",
+      "divisi": "IT",
+      "role": "AI-Integrated Full Stack Developer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Maltha Graha PS",
+      "nik": "26090443",
+      "email": "maltha.ps@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Helpdesk",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Michael Millen Martua Togu Sinaga",
+      "nik": "26090444",
+      "email": "michael.sinaga@pose.co.id",
+      "divisi": "HR",
+      "role": "HR Staff",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ceppy Maulana",
+      "nik": "26090445",
+      "email": "ceppy.maulana@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Branch Manager Sumatera",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Rizki Mutia Anggraini",
+      "nik": "26090446",
+      "email": "rizki.anggraini@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Kalimantan",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Yodhimas Geffananda",
+      "nik": "26090447",
+      "email": "yodhimas.geffananda@pose.co.id",
+      "divisi": "IT",
+      "role": "AI-Integrated Full Stack Developer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Marisa Rahmadani",
+      "nik": "26090448",
+      "email": "marisa.rahmadani@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Admin Jatim",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Vicky Arief Pradana",
+      "nik": "26090450",
+      "email": "vicky.pradana@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Admin Sumbagsel",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Vahnia Prihasti",
+      "nik": "26090451",
+      "email": "vahnia.prihasti@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Receptionist CC",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Radigus Anam",
+      "nik": "26090452",
+      "email": "radigus.anam@pose.co.id",
+      "divisi": "Legal",
+      "role": "Legal Staff",
+      "telepon": "",
+      "atasan": "Saut Harapan Lumban Toruan",
+      "aplikasi": []
+    },
+    {
+      "nama": "Andi Makmur Jaya",
+      "nik": "26100453",
+      "email": "andi.jaya@pose.co.id",
+      "divisi": "HR",
+      "role": "Trainer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Cintya Ayu Permana Putri",
+      "nik": "26100454",
+      "email": "cintya.putri@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Admin Sumbagut",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Abiyasa Maulana",
+      "nik": "26100455",
+      "email": "abiyasa.maulana@pose.co.id",
+      "divisi": "IT",
+      "role": "Quality Assurance",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Farahdiba Hayati Syaefudin",
+      "nik": "26100456",
+      "email": "farahdiba.syaefudin@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Admin Jabar",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "I Gede Budhi Sanjaya",
+      "nik": "26100457",
+      "email": "i.sanjaya@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Bali",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Fenia Edika Viola",
+      "nik": "26100458",
+      "email": "fenia.viola@pose.co.id",
+      "divisi": "IT",
+      "role": "Product Owner",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Deska Ahmanara",
+      "nik": "26100459",
+      "email": "deska.ahmanara@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Creative Designer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Romadhoni",
+      "nik": "26100460",
+      "email": "romadhoni.romadhoni@pose.co.id",
+      "divisi": "GSL",
+      "role": "Teknisi Repair EDC",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Bagus Cahyono Putra",
+      "nik": "26100462",
+      "email": "bagus.putra@pose.co.id",
+      "divisi": "GSL",
+      "role": "Teknisi Repair EDC",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Redno Novicta Sari",
+      "nik": "26100463",
+      "email": "redno.sari@pose.co.id",
+      "divisi": "IT",
+      "role": "Product Owner",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Muammar Ridwan",
+      "nik": "26100464",
+      "email": "muammar.ridwan@pose.co.id",
+      "divisi": "IT",
+      "role": "Staff IT Product Operation",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Nurisnain Ghifary",
+      "nik": "26100465",
+      "email": "nurisnain.ghifary@pose.co.id",
+      "divisi": "GSL",
+      "role": "Admin GS",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Ryvel Timothy Stamber",
+      "nik": "26100466",
+      "email": "ryvel.stamber@pose.co.id",
+      "divisi": "IT",
+      "role": "AI-Integrated Full Stack Developer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Riyan Ibrahim Muda",
+      "nik": "26100467",
+      "email": "riyan.muda@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Manado",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Syasya Sazwana Zublizky",
+      "nik": "26100468",
+      "email": "syasya.zublizky@pose.co.id",
+      "divisi": "IT",
+      "role": "Quality Assurance",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "A. Edwin Krisandika Putra",
+      "nik": "26100469",
+      "email": "edwin.putra@pose.co.id",
+      "divisi": "IT",
+      "role": "Staff Data Engineer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Bayu Aditama",
+      "nik": "26100470",
+      "email": "bayu.aditama@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Sumbagut",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Hatta Yoga Wardhana",
+      "nik": "26100471",
+      "email": "hatta.wardhana@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Head Of Sales & Marketing",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Harry Ageng Bawana",
+      "nik": "26100472",
+      "email": "harry.bawana@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Branch Manager Bali",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Andri Kurniawan",
+      "nik": "26100473",
+      "email": "andri.kurniawan@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Jateng (Solo)",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Bagus Febrianto Pamungkas",
+      "nik": "26110474",
+      "email": "bagus.pamungkas@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Area Jatim (Malang)",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Mohamad Iqbal Dwicahyo",
+      "nik": "26110475",
+      "email": "iqbal.dwicahyo@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Staff Helpdesk",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Tesalonika Gendisti Parasayu",
+      "nik": "26110476",
+      "email": "tesalonika.parasayu@pose.co.id",
+      "divisi": "HR",
+      "role": "Staff Recruitment",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Shinta Julia Putri Malailak",
+      "nik": "26110477",
+      "email": "shinta.malailak@pose.co.id",
+      "divisi": "HR",
+      "role": "Staff Recruitment",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Heru Santoso",
+      "nik": "26110478",
+      "email": "heru.santoso@pose.co.id",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Branch Manager Jawa Timur",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Fauzi Malik Nashrullah",
+      "nik": "26110479",
+      "email": "fauzi.nashrullah@pose.co.id",
+      "divisi": "GSL",
+      "role": "Teknisi Repair EDC",
+      "telepon": "",
+      "atasan": "Pramelya Kharisma",
+      "aplikasi": []
+    },
+    {
+      "nama": "Sahid Rahutomo",
+      "nik": "26110480",
+      "email": "sahid.rahutomo@pose.co.id",
+      "divisi": "IT",
+      "role": "Full Stack Mobile Developer",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    },
+    {
+      "nama": "Syuref Mahasra",
+      "nik": "26110481",
+      "email": "(blank)",
+      "divisi": "Operation, Marketing & Sales",
+      "role": "Leader Sumatera",
+      "telepon": "",
+      "atasan": "",
+      "aplikasi": []
+    }
+  ],
+  "aplikasi": [
+    "Workspace",
+    "Slack",
+    "Jira",
+    "Akuntansi",
+    "POSe",
+    "GitHub",
+    "Figma",
+    "HRIS",
+    "Email"
+  ],
+  "soa": {
+    "27001-A.5.2": {
+      "app": "Applicable",
+      "just": "Diperlukan untuk memastikan peran dan tanggung jawab keamanan informasi ditetapkan dan dipahami oleh pihak terkait.",
+      "iso": [
+        "27001",
+        "27701"
+      ],
+      "files": []
+    },
+    "27001-A.5.1": {
+      "app": "Applicable",
+      "just": "Diperlukan untuk memastikan kebijakan keamanan informasi ditetapkan, disetujui, dikomunikasikan, dan ditinjau secara berkala.",
+      "files": []
+    },
+    "27001-A.5.3": {
+      "app": "Applicable",
+      "just": "Diperlukan untuk mengurangi risiko penyalahgunaan wewenang dan kesalahan melalui pemisahan tugas yang saling bertentangan.",
+      "files": []
+    },
+    "27001-A.5.4": {
+      "app": "Applicable",
+      "just": "Diperlukan untuk memastikan manajemen mengarahkan dan memastikan personel mematuhi kebijakan serta prosedur keamanan informasi.",
+      "files": []
+    },
+    "27001-A.5.5": {
+      "app": "Applicable",
+      "just": "Diperlukan untuk memastikan organisasi memiliki mekanisme komunikasi dengan otoritas terkait apabila terjadi insiden atau diperlukan koordinasi.",
+      "files": []
+    },
+    "27001-A.5.6": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.7": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.8": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.9": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.10": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.11": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.12": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.13": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.14": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.15": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.16": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.17": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.18": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.19": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.20": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.21": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.22": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.23": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.24": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.25": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.26": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.27": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.28": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.29": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.30": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.31": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.32": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.33": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.34": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.35": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.36": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.5.37": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.6.1": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.6.2": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.6.3": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.6.4": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.6.5": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.6.6": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.6.7": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.6.8": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.1": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.2": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.3": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.4": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.5": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.6": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.7": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.8": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.9": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.10": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.11": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.12": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.13": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.7.14": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.1": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.2": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.3": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.4": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.5": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.6": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.7": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.8": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.9": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.10": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.11": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.12": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.13": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.14": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.15": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.16": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.17": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.18": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.19": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.20": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.21": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.22": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.23": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.24": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.25": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.26": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.27": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.28": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.29": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.30": {
+      "app": "Not Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.31": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.32": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.33": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27001-A.8.34": {
+      "app": "Applicable",
+      "just": "",
+      "files": []
+    },
+    "27701-A.7.2.1": {
+      "app": "Applicable",
+      "just": "Memastikan tujuan pemrosesan data pribadi ditentukan dan didokumentasikan secara jelas.",
+      "files": []
+    },
+    "27701-A.7.2.2": {
+      "app": "Applicable",
+      "just": "Memastikan setiap aktivitas pemrosesan data pribadi memiliki dasar hukum yang sesuai.",
+      "files": []
+    },
+    "27701-A.7.2.3": {
+      "app": "Applicable",
+      "just": "Memastikan mekanisme dan prosedur perolehan persetujuan ditetapkan dan didokumentasikan.",
+      "files": []
+    },
+    "27701-A.7.2.4": {
+      "app": "Applicable",
+      "just": "Memastikan persetujuan pemrosesan data pribadi diperoleh dan disimpan sebagai bukti.",
+      "files": []
+    },
+    "27701-A.7.2.5": {
+      "app": "Applicable",
+      "just": "Memastikan risiko privasi dinilai sebelum pemrosesan baru atau perubahan pemrosesan data pribadi dilakukan.",
+      "files": []
+    },
+    "27701-A.7.2.6": {
+      "app": "Applicable",
+      "just": "Memastikan terdapat perjanjian tertulis dengan pihak ketiga yang memproses data pribadi.",
+      "files": []
+    },
+    "27701-A.7.2.7": {
+      "app": "Applicable",
+      "just": "Memastikan pembagian peran dan tanggung jawab ditetapkan apabila pemrosesan dilakukan bersama pengendali lain.",
+      "files": []
+    },
+    "27701-A.7.2.8": {
+      "app": "Applicable",
+      "just": "Memastikan catatan aktivitas pemrosesan data pribadi tersedia dan dikelola dengan aman.",
+      "files": []
+    },
+    "27701-A.7.3.1": {
+      "app": "Applicable",
+      "just": "Memastikan kewajiban organisasi terhadap subjek data pribadi diidentifikasi dan dipenuhi.",
+      "files": []
+    },
+    "27701-A.7.3.2": {
+      "app": "Applicable",
+      "just": "Memastikan informasi yang harus disampaikan kepada subjek data pribadi ditentukan dan didokumentasikan.",
+      "files": []
+    },
+    "27701-A.7.3.3": {
+      "app": "Applicable",
+      "just": "Memastikan informasi mengenai pengelolaan data pribadi disampaikan secara jelas dan mudah diakses.",
+      "files": []
+    },
+    "27701-A.7.3.4": {
+      "app": "Applicable",
+      "just": "Memastikan subjek data pribadi memiliki mekanisme untuk mengubah atau menarik persetujuan.",
+      "files": []
+    },
+    "27701-A.7.3.5": {
+      "app": "Applicable",
+      "just": "Memastikan tersedia mekanisme bagi subjek data pribadi untuk mengajukan keberatan atas pemrosesan data.",
+      "files": []
+    },
+    "27701-A.7.3.6": {
+      "app": "Applicable",
+      "just": "Memastikan subjek data pribadi dapat mengajukan permintaan akses, perbaikan, dan penghapusan data pribadi.",
+      "files": []
+    },
+    "27701-A.7.3.7": {
+      "app": "Applicable",
+      "just": "Memastikan pihak ketiga diberitahu apabila terdapat perubahan, penarikan persetujuan, atau keberatan terkait data yang telah dibagikan.",
+      "files": []
+    },
+    "27701-A.7.3.8": {
+      "app": "Applicable",
+      "just": "Memastikan salinan data pribadi yang diproses dapat diberikan kepada subjek data apabila diminta.",
+      "files": []
+    },
+    "27701-A.7.3.9": {
+      "app": "Applicable",
+      "just": "Memastikan permintaan dari subjek data pribadi ditangani melalui prosedur yang terdokumentasi.",
+      "files": []
+    },
+    "27701-A.7.3.10": {
+      "app": "Applicable",
+      "just": "Memastikan kewajiban privasi terkait keputusan yang dilakukan sepenuhnya melalui pemrosesan otomatis diidentifikasi dan dipenuhi.",
+      "files": []
+    },
+    "27701-A.7.4.1": {
+      "app": "Applicable",
+      "just": "Memastikan pengumpulan data pribadi dibatasi sesuai kebutuhan dan tujuan pemrosesan.",
+      "files": []
+    },
+    "27701-A.7.4.2": {
+      "app": "Applicable",
+      "just": "Memastikan pemrosesan data pribadi hanya dilakukan sesuai kebutuhan dan tujuan yang telah ditentukan.",
+      "files": []
+    },
+    "27701-A.7.4.3": {
+      "app": "Applicable",
+      "just": "Memastikan data pribadi dijaga agar tetap akurat, lengkap, dan terkini.",
+      "files": []
+    },
+    "27701-A.7.4.4": {
+      "app": "Applicable",
+      "just": "Memastikan tujuan minimalisasi data pribadi ditetapkan dan didokumentasikan.",
+      "files": []
+    },
+    "27701-A.7.4.5": {
+      "app": "Applicable",
+      "just": "Memastikan data pribadi dihapus atau dianonimkan ketika tidak lagi diperlukan.",
+      "files": []
+    },
+    "27701-A.7.4.6": {
+      "app": "Applicable",
+      "just": "Memastikan file sementara yang mengandung data pribadi dihapus sesuai prosedur dan jangka waktu yang ditetapkan.",
+      "files": []
+    },
+    "27701-A.7.4.7": {
+      "app": "Applicable",
+      "just": "Memastikan penyimpanan data pribadi tidak melebihi jangka waktu yang diperlukan.",
+      "files": []
+    },
+    "27701-A.7.4.8": {
+      "app": "Applicable",
+      "just": "Memastikan penghapusan atau pemusnahan data pribadi dilakukan secara aman dan terdokumentasi.",
+      "files": []
+    },
+    "27701-A.7.4.9": {
+      "app": "Applicable",
+      "just": "Memastikan pengiriman data pribadi melalui jaringan dilindungi dengan pengendalian yang sesuai.",
+      "files": []
+    },
+    "27701-A.7.5.1": {
+      "app": "Applicable",
+      "just": "Memastikan dasar pemindahan data pribadi antarwilayah hukum diidentifikasi dan didokumentasikan.",
+      "files": []
+    },
+    "27701-A.7.5.2": {
+      "app": "Applicable",
+      "just": "Memastikan negara atau organisasi internasional tujuan pemindahan data pribadi diidentifikasi dan didokumentasikan.",
+      "files": []
+    },
+    "27701-A.7.5.3": {
+      "app": "Applicable",
+      "just": "Memastikan aktivitas pemindahan data pribadi kepada atau dari pihak ketiga dicatat dan dapat ditelusuri.",
+      "files": []
+    },
+    "27701-A.7.5.4": {
+      "app": "Applicable",
+      "just": "Memastikan pengungkapan data pribadi kepada pihak ketiga dicatat, termasuk jenis data, penerima, dan waktu pengungkapan.",
+      "files": []
+    },
+    "27701-B.8.2.1": {
+      "app": "Applicable",
+      "just": "Memastikan perjanjian dengan pelanggan mengatur tanggung jawab organisasi dalam membantu pemenuhan kewajiban perlindungan data pribadi.",
+      "files": []
+    },
+    "27701-B.8.2.2": {
+      "app": "Applicable",
+      "just": "Memastikan data pribadi hanya diproses sesuai tujuan dan instruksi terdokumentasi dari pelanggan.",
+      "files": []
+    },
+    "27701-B.8.2.3": {
+      "app": "Applicable",
+      "just": "Memastikan data pribadi milik pelanggan tidak digunakan untuk pemasaran tanpa persetujuan yang sah.",
+      "files": []
+    },
+    "27701-B.8.2.4": {
+      "app": "Applicable",
+      "just": "Memastikan pelanggan diberitahu apabila instruksi pemrosesan bertentangan dengan peraturan yang berlaku.",
+      "files": []
+    },
+    "27701-B.8.2.5": {
+      "app": "Applicable",
+      "just": "Memastikan pelanggan memperoleh informasi yang diperlukan untuk membuktikan kepatuhan terhadap kewajibannya.",
+      "files": []
+    },
+    "27701-B.8.2.6": {
+      "app": "Applicable",
+      "just": "Memastikan catatan aktivitas pemrosesan data pribadi atas nama pelanggan dipelihara sebagai bukti kepatuhan.",
+      "files": []
+    },
+    "27701-B.8.3.1": {
+      "app": "Applicable",
+      "just": "Memastikan pelanggan memperoleh dukungan dan sarana yang diperlukan untuk memenuhi hak subjek data pribadi.",
+      "files": []
+    },
+    "27701-B.8.4.1": {
+      "app": "Applicable",
+      "just": "Memastikan file sementara yang mengandung data pribadi dihapus sesuai prosedur dan jangka waktu yang ditetapkan.",
+      "files": []
+    },
+    "27701-B.8.4.2": {
+      "app": "Applicable",
+      "just": "Memastikan data pribadi dapat dikembalikan, dipindahkan, atau dimusnahkan secara aman sesuai ketentuan pelanggan.",
+      "files": []
+    },
+    "27701-B.8.4.3": {
+      "app": "Applicable",
+      "just": "Memastikan pengiriman data pribadi melalui jaringan dilindungi dengan pengendalian yang sesuai.",
+      "files": []
+    },
+    "27701-B.8.5.1": {
+      "app": "Applicable",
+      "just": "Memastikan pelanggan diberitahu mengenai dasar dan perubahan pemindahan data pribadi antarwilayah hukum.",
+      "files": []
+    },
+    "27701-B.8.5.2": {
+      "app": "Applicable",
+      "just": "Memastikan negara atau organisasi internasional tujuan pemindahan data pribadi ditentukan dan didokumentasikan.",
+      "files": []
+    },
+    "27701-B.8.5.3": {
+      "app": "Applicable",
+      "just": "Memastikan pengungkapan data pribadi kepada pihak ketiga dicatat, termasuk jenis data, penerima, dan waktu pengungkapan.",
+      "files": []
+    },
+    "27701-B.8.5.4": {
+      "app": "Applicable",
+      "just": "Memastikan pelanggan diberitahu apabila terdapat permintaan pengungkapan data pribadi yang mengikat secara hukum.",
+      "files": []
+    },
+    "27701-B.8.5.5": {
+      "app": "Applicable",
+      "just": "Memastikan pengungkapan data pribadi hanya dilakukan berdasarkan permintaan yang sah dan sesuai ketentuan pelanggan.",
+      "files": []
+    },
+    "27701-B.8.5.6": {
+      "app": "Applicable",
+      "just": "Memastikan pelanggan diberitahu mengenai penggunaan subkontraktor yang memproses data pribadi.",
+      "files": []
+    },
+    "27701-B.8.5.7": {
+      "app": "Applicable",
+      "just": "Memastikan penggunaan subkontraktor untuk pemrosesan data pribadi sesuai dengan perjanjian pelanggan.",
+      "files": []
+    },
+    "27701-B.8.5.8": {
+      "app": "Applicable",
+      "just": "Memastikan pelanggan diberitahu mengenai perubahan atau penggantian subkontraktor sebelum perubahan dilakukan.",
+      "files": []
+    }
+  }
+}
